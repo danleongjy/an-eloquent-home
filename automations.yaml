@@ -3085,6 +3085,7 @@
     - zone.telok_kurau
     - zone.newton_station_exit_c_bus_stop
     - zone.city_hall
+    - zone.scgs_bus_stop
     above: 0
     id: location_entered
   - trigger: numeric_state
@@ -3104,6 +3105,7 @@
     - zone.telok_kurau
     - zone.newton_station_exit_c_bus_stop
     - zone.city_hall
+    - zone.scgs_bus_stop
     id: location_exited
     below: 1
   conditions: []
@@ -3128,8 +3130,11 @@
         - sensor.bus_stop_paya_lebar_square
         zone.schools_outer_perimeter:
         - sensor.bus_stop_acs
+        - sensor.bus_stop_scgs
         zone.acs_bus_stop:
         - sensor.bus_stop_acs
+        zone.scgs_bus_stop:
+        - sensor.bus_stop_scgs
         zone.marine_parade_outer_perimeter:
         - sensor.bus_stop_holy_family_church
         - sensor.bus_stop_roxy_square
@@ -3183,7 +3188,7 @@
             - sensor.bus_stop_opposite_lorong_39_geylang
       - if:
         - condition: template
-          value_template: '{{ states.zone | selectattr(''entity_id'',''in'',[''zone.acs_bus_stop'',''zone.schools_outer_perimeter''])
+          value_template: '{{ states.zone | selectattr(''entity_id'',''in'',[''zone.acs_bus_stop'',''zone.scgs_bus_stop'',''zone.schools_outer_perimeter''])
             | map(attribute = ''state'') | map(''int'') | list | sum > 0 }}'
         then:
         - repeat:
@@ -3194,6 +3199,7 @@
                 entity_id: '{{ repeat.item }}'
             for_each:
             - sensor.bus_stop_acs
+            - sensor.bus_stop_scgs
       - if:
         - condition: template
           value_template: '{{ states.zone | selectattr(''entity_id'',''in'',[''zone.telok_kurau''])
