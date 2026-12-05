@@ -178,6 +178,7 @@
         ssh: "{{ set(integration_entities('ssh') | map('device_id') | list) | length }}"
         switchbot: "{{ set(integration_entities('switchbot') | map('device_id') | list) | length }}"
         zha: "{{ set(integration_entities('zha') | map('device_id') | list) | length }}"
+        others: "{{ this.state | int - this.attributes.zha - this.attributes.esphome - this.attributes.music_assistant - this.attributes.switchbot - this.attributes.broadlink }}"
         
 - trigger:
     - platform: time
