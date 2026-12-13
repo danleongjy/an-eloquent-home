@@ -1704,40 +1704,6 @@
             }
           }
         },
-        "bar_chart": {
-          "styles": {
-            "card": [
-              {
-                "padding": "0px"
-              }
-            ]
-          }
-        },
-        "bar_chart_segment": {
-          "variables": {
-            "percent": "[[[ return Math.round(parseInt(entity.state) / variables.chart_total * 100) ]]]"
-          },
-          "name": "[[[ \n  if (variables.percent > 5) {\n    return variables.percent.toString() + '%'\n  } else {\n    return ''\n  }\n]]]\n",
-          "show_icon": false,
-          "styles": {
-            "card": [
-              {
-                "height": "56px"
-              },
-              {
-                "border-radius": "0px"
-              }
-            ],
-            "name": [
-              {
-                "font-size": "14px"
-              },
-              {
-                "font-weight": 500
-              }
-            ]
-          }
-        },
         "vacuum_clean_area": {
           "tap_action": {
             "action": "perform-action",
@@ -2289,23 +2255,6 @@
               "legend_value": false
             }
           }
-        },
-        "header_only": {
-          "header": {
-            "show": true,
-            "show_states": true,
-            "colorize_states": true
-          },
-          "apex_config": {
-            "chart": {
-              "height": "0px"
-            },
-            "tooltip": {
-              "enabled": false
-            }
-          },
-          "graph_span": "1min",
-          "section_mode": false
         }
       },
       "views": [
@@ -11414,7 +11363,6 @@
                   "points_per_hour": 1,
                   "tooltip_match_axis": false,
                   "tooltip_order": "default",
-                  "height": 48,
                   "pie_style": "bar",
                   "pie_label_format": "percentage",
                   "x_grid_style": "dashed",
@@ -11429,7 +11377,8 @@
                       "color": "#3498DB",
                       "show_trend_icon": false,
                       "decimals": 0,
-                      "unit": " "
+                      "unit": " ",
+                      "state_adaptive_color": true
                     },
                     {
                       "entity": "sensor.wifi_device_rssis",
@@ -11441,7 +11390,8 @@
                       "decimals": 0,
                       "align_state": "center",
                       "hide_name": false,
-                      "unit": " "
+                      "unit": " ",
+                      "state_adaptive_color": true
                     },
                     {
                       "entity": "sensor.wifi_device_rssis",
@@ -11452,123 +11402,14 @@
                       "show_trend_icon": false,
                       "decimals": 0,
                       "unit": " ",
-                      "align_state": "right"
+                      "align_state": "right",
+                      "state_adaptive_color": true
                     }
                   ]
                 },
                 {
                   "type": "vertical-stack",
                   "cards": [
-                    {
-                      "type": "custom:apexcharts-card",
-                      "config_templates": "header_only",
-                      "header": {
-                        "title": "Wifi Clients"
-                      },
-                      "all_series_config": {
-                        "unit": " "
-                      },
-                      "series": [
-                        {
-                          "entity": "sensor.wifi_device_rssis",
-                          "attribute": "clients_west",
-                          "name": "AP West",
-                          "color": "#3498DB"
-                        },
-                        {
-                          "entity": "sensor.wifi_device_rssis",
-                          "attribute": "clients_central",
-                          "name": "AP Central",
-                          "color": "#E74C3C"
-                        },
-                        {
-                          "entity": "sensor.wifi_device_rssis",
-                          "attribute": "clients_east",
-                          "name": "AP East",
-                          "color": "#9B59B6"
-                        }
-                      ],
-                      "section_mode": true
-                    },
-                    {
-                      "type": "custom:button-card",
-                      "template": "bar_chart",
-                      "variables": {
-                        "all_total": "[[[ return parseInt(states['sensor.wifi_device_rssis'].attributes.clients_west) + parseInt(states['sensor.wifi_device_rssis'].attributes.clients_central) +  parseInt(states['sensor.wifi_device_rssis'].attributes.clients_east)]]]",
-                        "bar_segment_clients_west_percent": "[[[ return parseInt(states['sensor.wifi_device_rssis'].attributes.clients_west)/variables.all_total * 100 ]]]",
-                        "bar_segment_clients_central_percent": "[[[ return parseInt(states['sensor.wifi_device_rssis'].attributes.clients_central)/variables.all_total * 100 ]]]",
-                        "bar_segment_clients_east_percent": "[[[ return parseInt(states['sensor.wifi_device_rssis'].attributes.clients_east)/variables.all_total * 100 ]]]"
-                      },
-                      "custom_fields": {
-                        "bar_segment_clients_east": {
-                          "card": {
-                            "type": "custom:button-card",
-                            "variables": {
-                              "percent": "[[[ return Math.round(variables.bar_segment_clients_east_percent) ]]]"
-                            },
-                            "entity": "sensor.wifi_device_rssis",
-                            "attribute": "clients_east",
-                            "template": "bar_chart_segment",
-                            "styles": {
-                              "card": [
-                                {
-                                  "background": "#9B59B6"
-                                }
-                              ]
-                            }
-                          }
-                        },
-                        "bar_segment_clients_central": {
-                          "card": {
-                            "type": "custom:button-card",
-                            "variables": {
-                              "percent": "[[[ return Math.round(variables.bar_segment_clients_central_percent) ]]]"
-                            },
-                            "entity": "sensor.wifi_device_rssis",
-                            "attribute": "clients_central",
-                            "template": "bar_chart_segment",
-                            "styles": {
-                              "card": [
-                                {
-                                  "background": "#E74C3C"
-                                }
-                              ]
-                            }
-                          }
-                        },
-                        "bar_segment_clients_west": {
-                          "card": {
-                            "type": "custom:button-card",
-                            "variables": {
-                              "percent": "[[[ return Math.round(variables.bar_segment_clients_west_percent) ]]]"
-                            },
-                            "entity": "sensor.wifi_device_rssis",
-                            "attribute": "clients_west",
-                            "template": "bar_chart_segment",
-                            "styles": {
-                              "card": [
-                                {
-                                  "background": "#3498DB"
-                                }
-                              ]
-                            }
-                          }
-                        }
-                      },
-                      "styles": {
-                        "grid": [
-                          {
-                            "grid-template-areas": "\"bar_segment_clients_west bar_segment_clients_central bar_segment_clients_east\""
-                          },
-                          {
-                            "grid-template-columns": "[[[ return variables.bar_segment_clients_west_percent.toString() + '% ' + variables.bar_segment_clients_central_percent.toString() + '%' +  variables.bar_segment_clients_east_percent.toString() + '%']]]"
-                          },
-                          {
-                            "grid-template-rows": "min-content"
-                          }
-                        ]
-                      }
-                    },
                     {
                       "type": "heading",
                       "icon": "mdi:memory",
@@ -12140,209 +11981,12 @@
                   }
                 },
                 {
-                  "type": "custom:apexcharts-card",
-                  "config_templates": "header_only",
-                  "header": {
-                    "title": "RAM GB Used"
-                  },
-                  "all_series_config": {
-                    "unit": " "
-                  },
-                  "series": [
-                    {
-                      "entity": "sensor.proxmox_memory_usage",
-                      "name": "Proxmox",
-                      "transform": "return x - hass.states['sensor.an_eloquent_home_memory_usage'].state - hass.states['sensor.docker_memory_usage'].state - hass.states['sensor.nginx_memory_usage'].state - hass.states['sensor.samba_memory_usage'].state - hass.states['sensor.jupyter_memory_usage'].state\n"
-                    },
-                    {
-                      "entity": "sensor.an_eloquent_home_memory_usage",
-                      "name": "HAOS"
-                    },
-                    {
-                      "entity": "sensor.docker_memory_usage",
-                      "name": "Immich"
-                    },
-                    {
-                      "entity": "sensor.nginx_memory_usage",
-                      "name": "Nginx"
-                    },
-                    {
-                      "entity": "sensor.samba_memory_usage",
-                      "name": "Samba"
-                    },
-                    {
-                      "entity": "sensor.jupyter_memory_usage",
-                      "name": "Jupyter"
-                    },
-                    {
-                      "entity": "sensor.proxmox_memory_usage",
-                      "name": "Available",
-                      "transform": "return 15.5 - x",
-                      "color": "grey"
-                    }
-                  ],
-                  "section_mode": true,
-                  "grid_options": {
-                    "rows": 2
-                  }
-                },
-                {
-                  "type": "custom:button-card",
-                  "template": "bar_chart",
-                  "show_icon": false,
-                  "variables": {
-                    "all_total": 15.5,
-                    "bar_segment_proxmox_percent": "[[[ return (parseFloat(states['sensor.proxmox_memory_usage'].state) - parseFloat(states['sensor.an_eloquent_home_memory_usage'].state) - parseFloat(states['sensor.docker_memory_usage'].state) - parseFloat(states['sensor.nginx_memory_usage'].state) - parseFloat(states['sensor.samba_memory_usage'].state) - parseFloat(states['sensor.jupyter_memory_usage'].state)) / variables.all_total * 100 ]]]",
-                    "bar_segment_homeassistant_percent": "[[[ return parseFloat(states['sensor.an_eloquent_home_memory_usage'].state) / variables.all_total * 100 ]]]",
-                    "bar_segment_docker_percent": "[[[ return parseFloat(states['sensor.docker_memory_usage'].state) / variables.all_total * 100 ]]]",
-                    "bar_segment_nginx_percent": "[[[ return parseFloat(states['sensor.nginx_memory_usage'].state) / variables.all_total * 100 ]]]",
-                    "bar_segment_samba_percent": "[[[ return parseFloat(states['sensor.samba_memory_usage'].state) / variables.all_total * 100 ]]]",
-                    "bar_segment_jupyter_percent": "[[[ return parseFloat(states['sensor.jupyter_memory_usage'].state) / variables.all_total * 100 ]]]",
-                    "bar_segment_zz_available_percent": "[[[ return 100 - variables.bar_segment_proxmox_percent - variables.bar_segment_homeassistant_percent - variables.bar_segment_docker_percent - variables.bar_segment_nginx_percent - variables.bar_segment_samba_percent - variables.bar_segment_jupyter_percent ]]]"
-                  },
-                  "custom_fields": {
-                    "bar_segment_proxmox": {
-                      "card": {
-                        "type": "custom:button-card",
-                        "variables": {
-                          "percent": "[[[ return Math.round(variables.bar_segment_proxmox_percent) ]]]"
-                        },
-                        "entity": "sensor.proxmox_memory_usage",
-                        "template": "bar_chart_segment",
-                        "styles": {
-                          "card": [
-                            {
-                              "background": "#FF9800"
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "bar_segment_homeassistant": {
-                      "card": {
-                        "type": "custom:button-card",
-                        "variables": {
-                          "percent": "[[[ return Math.round(variables.bar_segment_homeassistant_percent) ]]]"
-                        },
-                        "entity": "sensor.an_eloquent_home_memory_usage",
-                        "template": "bar_chart_segment",
-                        "styles": {
-                          "card": [
-                            {
-                              "background": "#3498DB"
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "bar_segment_docker": {
-                      "card": {
-                        "type": "custom:button-card",
-                        "variables": {
-                          "percent": "[[[ return Math.round(variables.bar_segment_docker_percent) ]]]"
-                        },
-                        "entity": "sensor.docker_memory_usage",
-                        "template": "bar_chart_segment",
-                        "styles": {
-                          "card": [
-                            {
-                              "background": "#E74C3C"
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "bar_segment_nginx": {
-                      "card": {
-                        "type": "custom:button-card",
-                        "variables": {
-                          "percent": "[[[ return Math.round(variables.bar_segment_nginx_percent) ]]]"
-                        },
-                        "entity": "sensor.nginx_memory_usage",
-                        "template": "bar_chart_segment",
-                        "styles": {
-                          "card": [
-                            {
-                              "background": "#9B59B6"
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "bar_segment_samba": {
-                      "card": {
-                        "type": "custom:button-card",
-                        "variables": {
-                          "percent": "[[[ return Math.round(variables.bar_segment_samba_percent) ]]]"
-                        },
-                        "entity": "sensor.samba_memory_usage",
-                        "template": "bar_chart_segment",
-                        "styles": {
-                          "card": [
-                            {
-                              "background": "#F1C40F"
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "bar_segment_jupyter": {
-                      "card": {
-                        "type": "custom:button-card",
-                        "variables": {
-                          "percent": "[[[ return Math.round(variables.bar_segment_jupyter_percent) ]]]"
-                        },
-                        "entity": "sensor.jupyter_memory_usage",
-                        "template": "bar_chart_segment",
-                        "styles": {
-                          "card": [
-                            {
-                              "background": "#2ECC71"
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "bar_segment_available": {
-                      "card": {
-                        "type": "custom:button-card",
-                        "variables": {
-                          "percent": "[[[ return Math.round(variables.bar_segment_zz_available_percent) ]]]"
-                        },
-                        "entity": "sensor.proxmox_memory_usage",
-                        "template": "bar_chart_segment",
-                        "styles": {
-                          "card": [
-                            {
-                              "background": "#808080"
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  },
-                  "styles": {
-                    "grid": [
-                      {
-                        "grid-template-areas": "\"chart_header chart_header chart_header chart_header chart_header chart_header chart_header\" \"bar_segment_proxmox bar_segment_homeassistant bar_segment_docker bar_segment_nginx bar_segment_samba bar_segment_jupyter bar_segment_available\""
-                      },
-                      {
-                        "grid-template-columns": "[[[ return Math.round(variables.bar_segment_proxmox_percent).toString() + '% ' +  variables.bar_segment_homeassistant_percent.toString() + '%' + variables.bar_segment_docker_percent.toString() + '%' + variables.bar_segment_nginx_percent.toString() + '%' + variables.bar_segment_samba_percent.toString() + '%' + variables.bar_segment_jupyter_percent.toString() + '%' + variables.bar_segment_zz_available_percent.toString() + '%' ]]]"
-                      },
-                      {
-                        "grid-template-rows": "min-content min-content"
-                      }
-                    ]
-                  }
-                },
-                {
                   "type": "custom:statistics-graph-chart-card",
                   "card_header": "RAM GB Used",
                   "hours_to_show": 1,
                   "points_per_hour": 1,
                   "tooltip_match_axis": false,
                   "tooltip_order": "default",
-                  "height": 48,
                   "pie_style": "bar",
                   "pie_label_format": "percentage",
                   "x_grid_style": "dashed",
@@ -12356,7 +12000,8 @@
                       "color": "#FF9800",
                       "show_trend_icon": false,
                       "decimals": null,
-                      "unit": " "
+                      "unit": " ",
+                      "state_adaptive_color": true
                     },
                     {
                       "entity": "sensor.an_eloquent_home_memory_usage",
@@ -12366,7 +12011,8 @@
                       "show_trend_icon": false,
                       "align_state": "center",
                       "decimals": null,
-                      "unit": " "
+                      "unit": " ",
+                      "state_adaptive_color": true
                     },
                     {
                       "entity": "sensor.docker_memory_usage",
@@ -12377,7 +12023,8 @@
                       "align_state": "right",
                       "hide_name": false,
                       "decimals": null,
-                      "unit": " "
+                      "unit": " ",
+                      "state_adaptive_color": true
                     },
                     {
                       "entity": "sensor.samba_memory_usage",
@@ -12386,7 +12033,8 @@
                       "color": "#F1C40F",
                       "show_trend_icon": false,
                       "decimals": null,
-                      "unit": " "
+                      "unit": " ",
+                      "state_adaptive_color": true
                     },
                     {
                       "entity": "sensor.nginx_memory_usage",
@@ -12396,7 +12044,8 @@
                       "show_trend_icon": false,
                       "align_state": "center",
                       "decimals": null,
-                      "unit": " "
+                      "unit": " ",
+                      "state_adaptive_color": true
                     },
                     {
                       "entity": "sensor.jupyter_memory_usage",
@@ -12405,7 +12054,8 @@
                       "show_trend_icon": false,
                       "align_state": "right",
                       "decimals": null,
-                      "unit": " "
+                      "unit": " ",
+                      "state_adaptive_color": true
                     },
                     {
                       "entity": "sensor.proxmox_memory_usage",
@@ -12415,7 +12065,8 @@
                       "show_trend_icon": false,
                       "decimals": null,
                       "unit": " ",
-                      "value_transform": "return 15.5 - x"
+                      "value_transform": "return 15.5 - x",
+                      "state_adaptive_color": true
                     }
                   ]
                 },
@@ -12717,193 +12368,12 @@
                   }
                 },
                 {
-                  "type": "custom:apexcharts-card",
-                  "config_templates": "header_only",
-                  "header": {
-                    "title": "Devices by Integration"
-                  },
-                  "all_series_config": {
-                    "unit": " "
-                  },
-                  "series": [
-                    {
-                      "entity": "sensor.home_assistant_devices_by_integration",
-                      "attribute": "zha",
-                      "name": "Zigbee"
-                    },
-                    {
-                      "entity": "sensor.home_assistant_devices_by_integration",
-                      "attribute": "esphome",
-                      "name": "ESPHome"
-                    },
-                    {
-                      "entity": "sensor.home_assistant_devices_by_integration",
-                      "attribute": "music_assistant",
-                      "name": "MusicAsst"
-                    },
-                    {
-                      "entity": "sensor.home_assistant_devices_by_integration",
-                      "attribute": "switchbot",
-                      "name": "SwitchBot"
-                    },
-                    {
-                      "entity": "sensor.home_assistant_devices_by_integration",
-                      "attribute": "broadlink",
-                      "name": "Broadlink"
-                    },
-                    {
-                      "entity": "sensor.home_assistant_devices_by_integration",
-                      "name": "Others",
-                      "transform": "return entity.state - entity.attributes.zha - entity.attributes.esphome - entity.attributes.music_assistant - entity.attributes.broadlink - entity.attributes.switchbot",
-                      "color": "grey"
-                    }
-                  ],
-                  "section_mode": true,
-                  "grid_options": {
-                    "rows": 2
-                  }
-                },
-                {
-                  "type": "custom:button-card",
-                  "template": "bar_chart",
-                  "entity": "sensor.home_assistant_devices_by_integration",
-                  "show_name": false,
-                  "show_icon": false,
-                  "variables": {
-                    "all_total": "[[[ return parseInt(entity.state) ]]]",
-                    "bar_segment_zigbee_percent": "[[[ return parseInt(entity.attributes.zha) / variables.all_total * 100 ]]]",
-                    "bar_segment_esphome_percent": "[[[ return parseInt(entity.attributes.esphome) / variables.all_total * 100 ]]]",
-                    "bar_segment_music_assistant_percent": "[[[ return parseInt(entity.attributes.music_assistant) / variables.all_total * 100 ]]]",
-                    "bar_segment_broadlink_percent": "[[[ return parseInt(entity.attributes.broadlink) / variables.all_total * 100 ]]]",
-                    "bar_segment_switchbot_percent": "[[[ return parseInt(entity.attributes.switchbot) / variables.all_total * 100 ]]]",
-                    "bar_segment_zz_others_percent": "[[[ return 100 - variables.bar_segment_zigbee_percent - variables.bar_segment_esphome_percent - variables.bar_segment_music_assistant_percent - variables.bar_segment_broadlink_percent - variables.bar_segment_switchbot_percent ]]]"
-                  },
-                  "custom_fields": {
-                    "bar_segment_zigbee": {
-                      "card": {
-                        "type": "custom:button-card",
-                        "variables": {
-                          "percent": "[[[ return Math.round(variables.bar_segment_zigbee_percent) ]]]"
-                        },
-                        "entity": "sensor.home_assistant_devices_by_integration",
-                        "template": "bar_chart_segment",
-                        "styles": {
-                          "card": [
-                            {
-                              "background": "#FF9800"
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "bar_segment_esphome": {
-                      "card": {
-                        "type": "custom:button-card",
-                        "variables": {
-                          "percent": "[[[ return Math.round(variables.bar_segment_esphome_percent) ]]]"
-                        },
-                        "entity": "sensor.home_assistant_devices_by_integration",
-                        "template": "bar_chart_segment",
-                        "styles": {
-                          "card": [
-                            {
-                              "background": "#3498DB"
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "bar_segment_music_assistant": {
-                      "card": {
-                        "type": "custom:button-card",
-                        "variables": {
-                          "percent": "[[[ return Math.round(variables.bar_segment_music_assistant_percent) ]]]"
-                        },
-                        "entity": "sensor.home_assistant_devices_by_integration",
-                        "template": "bar_chart_segment",
-                        "styles": {
-                          "card": [
-                            {
-                              "background": "#E74C3C"
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "bar_segment_broadlink": {
-                      "card": {
-                        "type": "custom:button-card",
-                        "variables": {
-                          "percent": "[[[ return Math.round(variables.bar_segment_broadlink_percent) ]]]"
-                        },
-                        "entity": "sensor.home_assistant_devices_by_integration",
-                        "template": "bar_chart_segment",
-                        "styles": {
-                          "card": [
-                            {
-                              "background": "#F1C40F"
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "bar_segment_switchbot": {
-                      "card": {
-                        "type": "custom:button-card",
-                        "variables": {
-                          "percent": "[[[ return Math.round(variables.bar_segment_switchbot_percent) ]]]"
-                        },
-                        "entity": "sensor.home_assistant_devices_by_integration",
-                        "template": "bar_chart_segment",
-                        "styles": {
-                          "card": [
-                            {
-                              "background": "#9B59B6"
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    "bar_segment_others": {
-                      "card": {
-                        "type": "custom:button-card",
-                        "variables": {
-                          "percent": "[[[ return Math.round(variables.bar_segment_zz_others_percent) ]]]"
-                        },
-                        "entity": "sensor.home_assistant_devices_by_integration",
-                        "template": "bar_chart_segment",
-                        "styles": {
-                          "card": [
-                            {
-                              "background": "#808080"
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  },
-                  "styles": {
-                    "grid": [
-                      {
-                        "grid-template-areas": "\"bar_segment_zigbee bar_segment_esphome bar_segment_music_assistant bar_segment_switchbot bar_segment_broadlink bar_segment_others\""
-                      },
-                      {
-                        "grid-template-columns": "[[[ return variables.bar_segment_zigbee_percent.toString() + '% ' + variables.bar_segment_esphome_percent.toString() + '%' + variables.bar_segment_music_assistant_percent.toString() + '%' + variables.bar_segment_switchbot_percent.toString() + '%' + variables.bar_segment_broadlink_percent.toString() + '%' + variables.bar_segment_zz_others_percent.toString() + '%' ]]]"
-                      },
-                      {
-                        "grid-template-rows": "min-content"
-                      }
-                    ]
-                  }
-                },
-                {
                   "type": "custom:statistics-graph-chart-card",
                   "card_header": "Devices by Integration",
                   "hours_to_show": 1,
                   "points_per_hour": 1,
                   "tooltip_match_axis": false,
                   "tooltip_order": "default",
-                  "height": 48,
                   "pie_style": "bar",
                   "pie_label_format": "percentage",
                   "x_grid_style": "dashed",
@@ -12918,7 +12388,8 @@
                       "color": "#FF9800",
                       "show_trend_icon": false,
                       "decimals": 0,
-                      "unit": " "
+                      "unit": " ",
+                      "state_adaptive_color": true
                     },
                     {
                       "entity": "sensor.home_assistant_devices_by_integration",
@@ -12929,7 +12400,8 @@
                       "show_trend_icon": false,
                       "decimals": 0,
                       "align_state": "center",
-                      "unit": " "
+                      "unit": " ",
+                      "state_adaptive_color": true
                     },
                     {
                       "entity": "sensor.home_assistant_devices_by_integration",
@@ -12941,7 +12413,8 @@
                       "decimals": 0,
                       "align_state": "right",
                       "hide_name": false,
-                      "unit": " "
+                      "unit": " ",
+                      "state_adaptive_color": true
                     },
                     {
                       "entity": "sensor.home_assistant_devices_by_integration",
@@ -12951,7 +12424,8 @@
                       "color": "#F1C40F",
                       "show_trend_icon": false,
                       "decimals": 0,
-                      "unit": " "
+                      "unit": " ",
+                      "state_adaptive_color": true
                     },
                     {
                       "entity": "sensor.home_assistant_devices_by_integration",
@@ -12962,7 +12436,8 @@
                       "show_trend_icon": false,
                       "decimals": 0,
                       "unit": " ",
-                      "align_state": "center"
+                      "align_state": "center",
+                      "state_adaptive_color": true
                     },
                     {
                       "entity": "sensor.home_assistant_devices_by_integration",
@@ -12973,7 +12448,8 @@
                       "show_trend_icon": false,
                       "decimals": 0,
                       "unit": " ",
-                      "align_state": "right"
+                      "align_state": "right",
+                      "state_adaptive_color": true
                     }
                   ]
                 }
@@ -13318,230 +12794,12 @@
                   ]
                 },
                 {
-                  "type": "vertical-stack",
-                  "cards": [
-                    {
-                      "type": "custom:apexcharts-card",
-                      "config_templates": "header_only",
-                      "header": {
-                        "title": "Assets"
-                      },
-                      "all_series_config": {
-                        "unit": " "
-                      },
-                      "series": [
-                        {
-                          "entity": "sensor.immich_photos",
-                          "name": "Photos"
-                        },
-                        {
-                          "entity": "sensor.immich_videos",
-                          "name": "Videos"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "custom:button-card",
-                      "template": "bar_chart",
-                      "variables": {
-                        "all_total": "[[[ return parseInt(states['sensor.immich_photos'].state) + parseInt(states['sensor.immich_videos'].state) ]]]",
-                        "bar_segment_photos_percent": "[[[ return parseInt(states['sensor.immich_photos'].state)/variables.all_total * 100 ]]]",
-                        "bar_segment_videos_percent": "[[[ return parseInt(states['sensor.immich_videos'].state)/variables.all_total * 100 ]]]"
-                      },
-                      "custom_fields": {
-                        "bar_segment_photos": {
-                          "card": {
-                            "type": "custom:button-card",
-                            "variables": {
-                              "percent": "[[[ return Math.round(variables.bar_segment_photos_percent) ]]]"
-                            },
-                            "entity": "sensor.immich_photos",
-                            "template": "bar_chart_segment",
-                            "styles": {
-                              "card": [
-                                {
-                                  "background": "#FF9800"
-                                }
-                              ]
-                            }
-                          }
-                        },
-                        "bar_segment_videos": {
-                          "card": {
-                            "type": "custom:button-card",
-                            "variables": {
-                              "percent": "[[[ return Math.round(variables.bar_segment_videos_percent) ]]]"
-                            },
-                            "entity": "sensor.immich_videos",
-                            "template": "bar_chart_segment",
-                            "styles": {
-                              "card": [
-                                {
-                                  "background": "#3498DB"
-                                }
-                              ]
-                            }
-                          }
-                        }
-                      },
-                      "styles": {
-                        "grid": [
-                          {
-                            "grid-template-areas": "\"bar_segment_photos bar_segment_videos\""
-                          },
-                          {
-                            "grid-template-columns": "[[[ return variables.bar_segment_photos_percent.toString() + '% ' + variables.bar_segment_videos_percent.toString() + '%' ]]]"
-                          },
-                          {
-                            "grid-template-rows": "min-content"
-                          }
-                        ]
-                      }
-                    }
-                  ],
-                  "visibility": [
-                    {
-                      "condition": "and",
-                      "conditions": [
-                        {
-                          "condition": "state",
-                          "entity": "switch.docker_container_immich_machine_learning",
-                          "state": "on"
-                        },
-                        {
-                          "condition": "state",
-                          "entity": "switch.docker_container_immich_postgres",
-                          "state": "on"
-                        },
-                        {
-                          "condition": "state",
-                          "entity": "switch.docker_container_immich_redis",
-                          "state": "on"
-                        },
-                        {
-                          "condition": "state",
-                          "entity": "switch.docker_container_immich_server",
-                          "state": "on"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "vertical-stack",
-                  "cards": [
-                    {
-                      "type": "custom:apexcharts-card",
-                      "config_templates": "header_only",
-                      "header": {
-                        "title": "Storage Used"
-                      },
-                      "series": [
-                        {
-                          "entity": "sensor.immich_usage_photos",
-                          "name": "Photos"
-                        },
-                        {
-                          "entity": "sensor.immich_usage_videos",
-                          "name": "Videos"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "custom:button-card",
-                      "template": "bar_chart",
-                      "variables": {
-                        "all_total": "[[[ return parseInt(states['sensor.immich_usage_photos'].state) + parseInt(states['sensor.immich_usage_videos'].state) ]]]",
-                        "bar_segment_photos_percent": "[[[ return parseInt(states['sensor.immich_usage_photos'].state)/variables.all_total * 100 ]]]",
-                        "bar_segment_videos_percent": "[[[ return parseInt(states['sensor.immich_usage_videos'].state)/variables.all_total * 100 ]]]"
-                      },
-                      "custom_fields": {
-                        "bar_segment_photos": {
-                          "card": {
-                            "type": "custom:button-card",
-                            "entity": "sensor.immich_usage_photos",
-                            "template": "bar_chart_segment",
-                            "variables": {
-                              "percent": "[[[ return Math.round(variables.bar_segment_photos_percent) ]]]"
-                            },
-                            "styles": {
-                              "card": [
-                                {
-                                  "background": "#FF9800"
-                                }
-                              ]
-                            }
-                          }
-                        },
-                        "bar_segment_videos": {
-                          "card": {
-                            "type": "custom:button-card",
-                            "entity": "sensor.immich_usage_videos",
-                            "template": "bar_chart_segment",
-                            "variables": {
-                              "percent": "[[[ return Math.round(variables.bar_segment_videos_percent) ]]]"
-                            },
-                            "styles": {
-                              "card": [
-                                {
-                                  "background": "#3498DB"
-                                }
-                              ]
-                            }
-                          }
-                        }
-                      },
-                      "styles": {
-                        "grid": [
-                          {
-                            "grid-template-areas": "\"bar_segment_photos bar_segment_videos\""
-                          },
-                          {
-                            "grid-template-columns": "[[[ return variables.bar_segment_photos_percent.toString() + '% ' + variables.bar_segment_videos_percent.toString() + '%' ]]]"
-                          },
-                          {
-                            "grid-template-rows": "min-content"
-                          }
-                        ]
-                      }
-                    }
-                  ],
-                  "visibility": [
-                    {
-                      "condition": "and",
-                      "conditions": [
-                        {
-                          "condition": "state",
-                          "entity": "switch.docker_container_immich_machine_learning",
-                          "state": "on"
-                        },
-                        {
-                          "condition": "state",
-                          "entity": "switch.docker_container_immich_postgres",
-                          "state": "on"
-                        },
-                        {
-                          "condition": "state",
-                          "entity": "switch.docker_container_immich_redis",
-                          "state": "on"
-                        },
-                        {
-                          "condition": "state",
-                          "entity": "switch.docker_container_immich_server",
-                          "state": "on"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
                   "type": "custom:statistics-graph-chart-card",
                   "card_header": "Assets",
                   "hours_to_show": 1,
                   "points_per_hour": 1,
                   "tooltip_match_axis": false,
                   "tooltip_order": "default",
-                  "height": 56,
                   "pie_style": "bar",
                   "pie_label_format": "percentage",
                   "x_grid_style": "dashed",
@@ -13610,7 +12868,6 @@
                   "points_per_hour": 1,
                   "tooltip_match_axis": false,
                   "tooltip_order": "default",
-                  "height": 56,
                   "pie_style": "bar",
                   "pie_label_format": "percentage",
                   "x_grid_style": "dashed",
