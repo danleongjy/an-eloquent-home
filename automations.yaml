@@ -3933,13 +3933,6 @@
         target:
           entity_id: camera.main_door_camera
         action: camera.snapshot
-      - wait_for_trigger:
-        - entity_id:
-          - sensor.main_door_camera
-          trigger: state
-        continue_on_timeout: false
-        timeout: 60
-        enabled: false
       - delay: 1
       - action: homeassistant.update_entity
         metadata: {}
@@ -4061,6 +4054,22 @@
         - scrubber
         - scrubber_idle
       sequence:
+      - if:
+        - condition: template
+          value_template: '{{ states(''input_number.main_door_camera_recent_snapshot_scrubber'')
+            | int < 100 - (state_attr(''sensor.main_door_camera'', ''file_list'')|
+            length - 3)  }}'
+          alias: If scrubber value would index a file that exceeds the file list length
+            in main_door_camera
+        then:
+        - action: input_number.set_value
+          metadata: {}
+          target:
+            entity_id: input_number.main_door_camera_recent_snapshot_scrubber
+          data:
+            value: '{{ 100 - (state_attr(''sensor.main_door_camera'', ''file_list'')|
+              length - 3) }}'
+          alias: Set the scrubber value to the minimum valid value
       - if:
         - condition: trigger
           id:
