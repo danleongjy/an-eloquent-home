@@ -12908,6 +12908,7 @@
                   "card_header": "Devices by Integration",
                   "card_padding": 10,
                   "include_attribute_name": true,
+                  "animate_graph": true,
                   "hours_to_show": 1,
                   "points_per_hour": 1,
                   "tooltip_match_axis": false,
@@ -17991,7 +17992,8 @@
                       "value_transform": "return x > 0 ? 100: -10",
                       "graph_type": "step",
                       "gradient": false,
-                      "hide_on_tooltip": true
+                      "hide_on_tooltip": true,
+                      "z_index": -1
                     },
                     {
                       "entity": "sensor.local_outdoor_humidity",
@@ -18089,84 +18091,132 @@
                   "icon": "mdi:weather-dust"
                 },
                 {
-                  "type": "custom:apexcharts-card",
-                  "config_templates": "standard",
-                  "all_series_config": {
-                    "stroke_width": 2
-                  },
-                  "graph_span": "3days",
-                  "series": [
+                  "type": "custom:statistics-graph-chart-card",
+                  "card_padding": 10,
+                  "show_grid": false,
+                  "show_legend": true,
+                  "animate_graph": true,
+                  "hours_to_show": 72,
+                  "tooltip_match_axis": false,
+                  "tooltip_order": "default",
+                  "height": "auto",
+                  "x_grid_style": "dashed",
+                  "y_grid_style": "dashed",
+                  "state_layout": "horizontal",
+                  "entities": [
                     {
                       "entity": "sensor.twenty_four_hour_psi",
+                      "show_fill": false,
                       "name": "24h PSI",
-                      "color": "#555555",
-                      "unit": " "
+                      "unit": " ",
+                      "name_position": "below",
+                      "align_state": "center",
+                      "show_color_dot": false,
+                      "show_trend_icon": false,
+                      "decimals": 0,
+                      "state_size": "24",
+                      "state_adaptive_color": true,
+                      "show_in_compact_legend": false,
+                      "color": "#555555"
                     },
                     {
                       "entity": "sensor.one_hour_pm2_5",
+                      "show_fill": false,
                       "name": "1h PM2.5",
                       "unit": " ",
-                      "color": "maroon"
+                      "name_position": "below",
+                      "align_state": "center",
+                      "show_color_dot": false,
+                      "show_trend_icon": false,
+                      "decimals": 0,
+                      "state_size": "24",
+                      "state_adaptive_color": true,
+                      "color": "maroon",
+                      "show_in_compact_legend": false
                     },
                     {
                       "entity": "sensor.one_hour_pm10",
+                      "show_fill": false,
                       "name": "1h PM10",
                       "unit": " ",
-                      "color": "brown"
+                      "name_position": "below",
+                      "align_state": "center",
+                      "show_color_dot": false,
+                      "show_trend_icon": false,
+                      "decimals": 0,
+                      "state_size": "24",
+                      "state_adaptive_color": true,
+                      "color": "#795548",
+                      "show_in_compact_legend": false
                     },
                     {
                       "entity": "sensor.indoor_pm2_5",
+                      "show_fill": false,
                       "name": "Indoor PM2.5",
                       "unit": " ",
-                      "color": "orange",
-                      "transform": "if (parseInt(x) <= 12) {\n  return parseInt(50 * parseInt(x) / 12)\n} else if (parseInt(x) <= 35) {\n  return parseInt(50 + 50 * (parseInt(x) - 12) / 23)\n} else if (parseInt(x) <= 55) {\n  return parseInt(100 + 50 * (parseInt(x) - 35) / 20)\n} else if (parseInt(x) <= 150) {\n  return parseInt(150 + 50 * (parseInt(x) - 55) / 95)\n} else {\n  return parseInt(x) + 50\n}\n"
-                    },
-                    {
-                      "entity": "sensor.one_hour_no2",
-                      "name": "1h NO2",
-                      "unit": " ",
-                      "color": "yellow",
-                      "show": {
-                        "in_header": false
-                      }
+                      "name_position": "below",
+                      "align_state": "center",
+                      "show_color_dot": false,
+                      "show_trend_icon": false,
+                      "decimals": 0,
+                      "state_size": "24",
+                      "state_adaptive_color": true,
+                      "color": "#f39c12",
+                      "show_in_compact_legend": false
                     },
                     {
                       "entity": "sensor.one_hour_co",
+                      "show_fill": false,
                       "name": "1h CO",
                       "unit": " ",
-                      "color": "pink",
-                      "show": {
-                        "in_header": false
-                      }
+                      "name_position": "below",
+                      "align_state": "center",
+                      "show_trend_icon": false,
+                      "decimals": 0,
+                      "state_size": "24",
+                      "color": "#ffeb3b",
+                      "show_state": false
                     },
                     {
-                      "entity": "sensor.one_hour_so2",
-                      "name": "1h SO2",
+                      "entity": "sensor.one_hour_no2",
+                      "show_fill": false,
+                      "name": "1h NO2",
                       "unit": " ",
-                      "color": "violet",
-                      "show": {
-                        "in_header": false
-                      }
+                      "name_position": "below",
+                      "align_state": "center",
+                      "show_trend_icon": false,
+                      "decimals": 0,
+                      "state_size": "24",
+                      "color": "#e91e63",
+                      "show_state": false
                     },
                     {
                       "entity": "sensor.one_hour_o3",
+                      "show_fill": false,
                       "name": "1h O3",
                       "unit": " ",
-                      "color": "purple",
-                      "show": {
-                        "in_header": false
-                      }
+                      "name_position": "below",
+                      "align_state": "center",
+                      "show_trend_icon": false,
+                      "decimals": 0,
+                      "state_size": "24",
+                      "color": "Violet",
+                      "show_state": false
+                    },
+                    {
+                      "entity": "sensor.one_hour_so2",
+                      "show_fill": false,
+                      "name": "1h SO2",
+                      "unit": " ",
+                      "name_position": "below",
+                      "align_state": "center",
+                      "show_trend_icon": false,
+                      "decimals": 0,
+                      "state_size": "24",
+                      "color": "#926bc7",
+                      "show_state": false
                     }
-                  ],
-                  "apex_config": {
-                    "xaxis": {
-                      "labels": {
-                        "datetimeFormatter": {
-                          "day": "ddd"
-                        }
-                      }
-                    }
-                  }
+                  ]
                 }
               ]
             },
