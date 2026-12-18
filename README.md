@@ -16,7 +16,7 @@ The network topology demonstrates some principles we employ in setting up our sy
 ## Hub
 * Refurbished [Lenovo Thinkcentre M93p Tiny](https://psref.lenovo.com/syspool/Sys/PDF/ThinkCentre/ThinkCentre_M93_M93p_Tiny/ThinkCentre_M93_M93p_Tiny_Spec.PDF)
 * [Home Assistant Operating System](https://www.home-assistant.io/installation/alternative) [18.4](https://github.com/home-assistant/operating-system/releases/tag/18.4) running in a [Proxmox VM](https://www.proxmox.com/)
-* [Home Assistant Core 2026.11.2](https://github.com/home-assistant/core/releases/tag/2026.11.2)
+* [Home Assistant Core 2026.12.2](https://github.com/home-assistant/core/releases/tag/2026.12.2)
 * 4 cores, 6GB RAM, 32GB storage
 
 ## Entities
@@ -26,14 +26,14 @@ Domain | Quantity
 [`assist_satellite`](https://www.home-assistant.io/components/assist_satellite) | 4
 [`automation`](https://www.home-assistant.io/components/automation) | 150
 [`binary_sensor`](https://www.home-assistant.io/components/binary_sensor) | 180
-[`button`](https://www.home-assistant.io/components/button) | 235
+[`button`](https://www.home-assistant.io/components/button) | 236
 [`calendar`](https://www.home-assistant.io/components/calendar) | 7
 [`camera`](https://www.home-assistant.io/components/camera) | 7
 [`climate`](https://www.home-assistant.io/components/climate) | 6
 [`conversation`](https://www.home-assistant.io/components/conversation) | 1
 [`cover`](https://www.home-assistant.io/components/cover) | 14
 [`device_tracker`](https://www.home-assistant.io/components/device_tracker) | 2
-[`event`](https://www.home-assistant.io/components/event) | 2
+[`event`](https://www.home-assistant.io/components/event) | 40
 [`fan`](https://www.home-assistant.io/components/fan) | 9
 [`image`](https://www.home-assistant.io/components/image) | 5
 [`infrared`](https://www.home-assistant.io/components/infrared) | 4
@@ -45,25 +45,26 @@ Domain | Quantity
 [`input_text`](https://www.home-assistant.io/components/input_text) | 19
 [`light`](https://www.home-assistant.io/components/light) | 77
 [`lock`](https://www.home-assistant.io/components/lock) | 1
-[`media_player`](https://www.home-assistant.io/components/media_player) | 6
+[`media_player`](https://www.home-assistant.io/components/media_player) | 7
 [`notify`](https://www.home-assistant.io/components/notify) | 2
-[`number`](https://www.home-assistant.io/components/number) | 108
+[`number`](https://www.home-assistant.io/components/number) | 112
 [`person`](https://www.home-assistant.io/components/person) | 2
 [`radio_frequency`](https://www.home-assistant.io/components/radio_frequency) | 3
 [`remote`](https://www.home-assistant.io/components/remote) | 4
 [`script`](https://www.home-assistant.io/components/script) | 14
 [`select`](https://www.home-assistant.io/components/select) | 101
-[`sensor`](https://www.home-assistant.io/components/sensor) | 859
+[`sensor`](https://www.home-assistant.io/components/sensor) | 861
 [`stt`](https://www.home-assistant.io/components/stt) | 1
 [`sun`](https://www.home-assistant.io/components/sun) | 1
-[`switch`](https://www.home-assistant.io/components/switch) | 122
+[`switch`](https://www.home-assistant.io/components/switch) | 137
 [`text`](https://www.home-assistant.io/components/text) | 35
+[`timer_list`](https://www.home-assistant.io/components/timer_list) | 4
 [`tts`](https://www.home-assistant.io/components/tts) | 1
 [`update`](https://www.home-assistant.io/components/update) | 117
 [`vacuum`](https://www.home-assistant.io/components/vacuum) | 1
 [`weather`](https://www.home-assistant.io/components/weather) | 1
 [`zone`](https://www.home-assistant.io/components/zone) | 17
-Total | 2184
+Total | 2249
 
 ## Core Integrations
 - [AdGuard](https://home-assistant.io/integrations/adguard)
