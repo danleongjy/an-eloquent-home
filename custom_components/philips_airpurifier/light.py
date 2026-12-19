@@ -10,12 +10,11 @@ import logging
 from typing import TYPE_CHECKING, Any
 
 from homeassistant.components.light import (
-    ATTR_BRIGHTNESS,
-    ATTR_EFFECT,
     EFFECT_OFF,
     ColorMode,
     LightEntity,
     LightEntityFeature,
+    LightServiceArgument,
 )
 from homeassistant.const import ATTR_DEVICE_CLASS, CONF_ENTITY_CATEGORY
 
@@ -140,18 +139,18 @@ class PhilipsLight(PhilipsAirPurifierEntity, LightEntity):  # pyright: ignore[re
     async def async_turn_on(self, **kwargs: Any) -> None:  # pragma: no cover
         """Turn the light on."""
         value = self._on
-        if ATTR_EFFECT in kwargs:
-            self._attr_effect = kwargs[ATTR_EFFECT]
+        if LightServiceArgument.EFFECT in kwargs:
+            self._attr_effect = kwargs[LightServiceArgument.EFFECT]
             if self._attr_effect == SWITCH_AUTO:
                 value = self._auto
         elif self._dimmable:
-            if ATTR_BRIGHTNESS in kwargs:  # pragma: no branch
-                if self._medium and kwargs[ATTR_BRIGHTNESS] < 255:
+            if LightServiceArgument.BRIGHTNESS in kwargs:  # pragma: no branch
+                if self._medium and kwargs[LightServiceArgument.BRIGHTNESS] < 255:
                     value = self._medium
                 else:
                     if self._on is None:
                         return
-                    value = round(int(self._on) * int(kwargs[ATTR_BRIGHTNESS]) / 255)
+                    value = round(int(self._on) * int(kwargs[LightServiceArgument.BRIGHTNESS]) / 255)
             else:
                 if self._on is None:
                     return

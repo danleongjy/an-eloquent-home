@@ -2,19 +2,12 @@
 
 from __future__ import annotations
 
-from inspect import signature
 import logging
 from typing import TYPE_CHECKING, Any
 
 from philips_airctrl import CoAPClient
 
-from homeassistant.components.repairs import ConfirmRepairFlow, RepairsFlow
-
-try:
-    from homeassistant.components.repairs import RepairsFlowResult
-except ImportError:  # pragma: no cover
-    from homeassistant.data_entry_flow import FlowResult as RepairsFlowResult  # type: ignore[no-redef]
-
+from homeassistant.components.repairs import ConfirmRepairFlow, RepairsFlow, RepairsFlowResult
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
@@ -28,8 +21,6 @@ if TYPE_CHECKING:
 _LOGGER = logging.getLogger(__name__)
 _CONNECTIVITY_ISSUE = "connectivity_issue"
 _FILTER_ISSUE = "filter_replacement_warning"
-# Remove the compatibility check once Home Assistant 2026.11 is the minimum.
-_HAS_ISSUE_CONFIG_ENTRY_ID = "config_entry_id" in signature(ir.async_create_issue).parameters
 
 
 def _entry_issue_id(issue: str, entry_id: str | None) -> str:
@@ -413,7 +404,7 @@ def async_create_issue(
     **kwargs: Any,
 ) -> None:
     """Create a repair issue and attach its entry on supported releases."""
-    ownership = {"config_entry_id": config_entry_id} if _HAS_ISSUE_CONFIG_ENTRY_ID and config_entry_id else {}
+    ownership = {"config_entry_id": config_entry_id} if config_entry_id else {}
     ir.async_create_issue(
         hass,
         DOMAIN,
@@ -462,49 +453,51 @@ async def async_check_integration_health(
     else:
         async_delete_issue(hass, connectivity_id)
 
-    # Check for filter replacement needs
-    status = coordinator.data or {}
-    filter_warning_needed = False
+    # Stored or outage-era data is not the device's current filter state.
+    if coordinator.last_update_success:
+        # Check for filter replacement needs
+        status = coordinator.data or {}
+        filter_warning_needed = False
 
-    # Check various filter types
-    filter_keys = [
-        ("fltsts0", "flttotal0"),  # Pre-filter
-        ("fltsts1", "flttotal1"),  # HEPA filter
-        ("fltsts2", "flttotal2"),  # Active carbon filter
-        ("D05-14", "D05-08"),  # NanoProtect filter
-    ]
+        # Check various filter types
+        filter_keys = [
+            ("fltsts0", "flttotal0"),  # Pre-filter
+            ("fltsts1", "flttotal1"),  # HEPA filter
+            ("fltsts2", "flttotal2"),  # Active carbon filter
+            ("D05-14", "D05-08"),  # NanoProtect filter
+        ]
 
-    for status_key, total_key in filter_keys:
-        if status_key in status and total_key in status:
-            remaining = status[status_key]
-            total = status[total_key]
-            if total > 0:
-                percentage = (remaining / total) * 100
-                if percentage <= 15:  # Less than 15% remaining
-                    filter_warning_needed = True
-                    break
+        for status_key, total_key in filter_keys:
+            if status_key in status and total_key in status:
+                remaining = status[status_key]
+                total = status[total_key]
+                if total > 0:
+                    percentage = (remaining / total) * 100
+                    if percentage <= 15:  # Less than 15% remaining
+                        filter_warning_needed = True
+                        break
 
-    acknowledged = bool(entry and entry.options.get(OPT_FILTER_WARNING_ACK, False))
+        acknowledged = bool(entry and entry.options.get(OPT_FILTER_WARNING_ACK, False))
 
-    if filter_warning_needed:
-        # Only (re)create the issue if the user has not already acknowledged it,
-        # otherwise it would reappear on the next coordinator update.
-        if not acknowledged:
-            async_create_issue(
-                hass,
-                filter_id,
-                _FILTER_ISSUE,
-                severity=ir.IssueSeverity.WARNING,
-                config_entry_id=entry_id,
-                data=issue_data,
-            )
-    else:
-        async_delete_issue(hass, filter_id)
-        # Filters are healthy again (e.g. replaced): clear the acknowledgment so
-        # a future low-filter condition surfaces a fresh warning.
-        if acknowledged and entry is not None:
-            options = {k: v for k, v in entry.options.items() if k != OPT_FILTER_WARNING_ACK}
-            hass.config_entries.async_update_entry(entry, options=options)
+        if filter_warning_needed:
+            # Only (re)create the issue if the user has not already acknowledged it,
+            # otherwise it would reappear on the next coordinator update.
+            if not acknowledged:
+                async_create_issue(
+                    hass,
+                    filter_id,
+                    _FILTER_ISSUE,
+                    severity=ir.IssueSeverity.WARNING,
+                    config_entry_id=entry_id,
+                    data=issue_data,
+                )
+        else:
+            async_delete_issue(hass, filter_id)
+            # Filters are healthy again (e.g. replaced): clear the acknowledgment so
+            # a future low-filter condition surfaces a fresh warning.
+            if acknowledged and entry is not None:
+                options = {k: v for k, v in entry.options.items() if k != OPT_FILTER_WARNING_ACK}
+                hass.config_entries.async_update_entry(entry, options=options)
 
     # Check for entity registry issues
     entity_registry = er.async_get(hass)

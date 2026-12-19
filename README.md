@@ -60,11 +60,11 @@ Domain | Quantity
 [`text`](https://www.home-assistant.io/components/text) | 35
 [`timer_list`](https://www.home-assistant.io/components/timer_list) | 4
 [`tts`](https://www.home-assistant.io/components/tts) | 1
-[`update`](https://www.home-assistant.io/components/update) | 117
+[`update`](https://www.home-assistant.io/components/update) | 116
 [`vacuum`](https://www.home-assistant.io/components/vacuum) | 1
 [`weather`](https://www.home-assistant.io/components/weather) | 1
 [`zone`](https://www.home-assistant.io/components/zone) | 17
-Total | 2249
+Total | 2248
 
 ## Core Integrations
 - [AdGuard](https://home-assistant.io/integrations/adguard)
