@@ -1099,7 +1099,6 @@
           - automation.living_room_motion_ac
           - automation.living_room_motion_fan
           - automation.living_room_motion_lights
-          - automation.living_room_motion_pendant_light
           - automation.study_room_motion_ac
           - automation.study_room_motion_fan
           - automation.study_room_motion_lights
@@ -1120,6 +1119,7 @@
           - automation.kitchen_motion_automations
           - automation.master_bathroom_motion_automations
           - automation.parents_room_motion_automations
+          - automation.living_room_motion_accent_lights
         action: automation.turn_on
         enabled: true
       - repeat:
@@ -1215,7 +1215,6 @@
           - automation.living_room_motion_ac
           - automation.living_room_motion_fan
           - automation.living_room_motion_lights
-          - automation.living_room_motion_pendant_light
           - automation.study_room_motion_ac
           - automation.study_room_motion_fan
           - automation.study_room_motion_lights
@@ -1236,6 +1235,7 @@
           - automation.kitchen_motion_automations
           - automation.master_bathroom_motion_automations
           - automation.parents_room_motion_automations
+          - automation.living_room_motion_accent_lights
         enabled: true
         action: automation.turn_off
       - data: {}
@@ -2161,14 +2161,14 @@
       blackout_hours_start: input_datetime.dim_hours_start
       lights_debounce: false
 - id: '1679619511575'
-  alias: Living Room Motion Pendant Light
-  description: Control the Living Room Pendant Light when motion is detected, depending
-    on lux level and time.
+  alias: Living Room Motion Accent Lights
+  description: Control the Living Room Pendant Light and Living Room Floor Lamp when
+    motion is detected, depending on lux level and time.
   use_blueprint:
     path: danleongjy/motion_lights.yaml
     input:
       lights_list:
-      - light.living_room_pendant_light_entity
+      - light.living_room_accent_lights
       motion_sensor: binary_sensor.living_room_radar_occupancy
       lux_sensor: sensor.living_room_radar_lux_calibrated
       blackout_hours_start: input_datetime.dim_hours_end
@@ -2184,7 +2184,7 @@
       motion_sensor: binary_sensor.living_room_radar_occupancy
       turnoff_entities_list:
       - light.living_room_lights
-      - light.living_room_pendant_light_entity
+      - light.living_room_accent_lights
       - fan.living_room_fan
       - climate.living_room_ac
       entities_list: []
@@ -4714,38 +4714,6 @@
       - binary_sensor.elenas_room_door
       blackout_hours_start: input_datetime.sleep_hours_start
       blackout_hours_end: input_datetime.sleep_hours_end
-- id: '1736671451711'
-  alias: Study Room Motion Floor Lamp
-  description: Turn on the Study Room Floor Lamp if any lights are on in Living Room
-    or Study Room
-  triggers:
-  - trigger: state
-    entity_id:
-    - light.living_room_lights
-    - light.living_room_pendant_light_entity
-    - light.study_room_lights
-    to:
-  conditions: []
-  actions:
-  - if:
-    - condition: state
-      entity_id:
-      - light.living_room_lights
-      - light.living_room_pendant_light_entity
-      - light.study_room_lights
-      state: 'off'
-    then:
-    - action: light.turn_off
-      metadata: {}
-      data: {}
-      target:
-        entity_id: light.study_room_floor_lamp
-    else:
-    - action: light.turn_on
-      metadata: {}
-      target:
-        entity_id: light.study_room_floor_lamp
-  mode: restart
 - id: '1737111238720'
   alias: Eli's Room Motion Floor Lamp
   description: Set Eli's Room Floor Lamp when motion is detected, at least one door
@@ -5745,7 +5713,6 @@
           - automation.south_facing_blinds_auto_control
           - automation.study_room_motion_ac
           - automation.study_room_motion_lights
-          - automation.study_room_motion_floor_lamp
           state: 'on'
         then:
         - action: script.lights_controller
@@ -5753,7 +5720,6 @@
           data:
             lights:
             - light.study_room_lights
-            - light.study_room_floor_lamp
             command: lights_manual_control
         - action: script.fan_controller
           metadata: {}
@@ -5776,7 +5742,6 @@
           data:
             lights:
             - light.study_room_lights
-            - light.study_room_floor_lamp
             command: lights_auto_control
         - action: script.fan_controller
           metadata: {}
@@ -6093,7 +6058,7 @@
           - automation.south_facing_blinds_auto_control
           - automation.living_room_motion_ac
           - automation.living_room_motion_lights
-          - automation.living_room_motion_pendant_light
+          - automation.living_room_motion_accent_lights
           state: 'on'
         then:
         - action: script.lights_controller
@@ -6101,7 +6066,7 @@
           data:
             lights:
             - light.living_room_lights
-            - light.living_room_pendant_light_entity
+            - light.living_room_accent_lights
             command: lights_manual_control
         - action: script.fan_controller
           metadata: {}
@@ -6124,7 +6089,7 @@
           data:
             lights:
             - light.living_room_lights
-            - light.living_room_pendant_light_entity
+            - light.living_room_accent_lights
             command: lights_auto_control
         - action: script.fan_controller
           metadata: {}
@@ -7798,7 +7763,6 @@
       motion_sensor: binary_sensor.study_room_radar_occupancy
       entities_list:
       - light.study_room_lights
-      - light.study_room_floor_lamp
       - fan.study_room_fan
       - climate.study_room_ac
       doors_list:

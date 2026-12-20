@@ -24,9 +24,9 @@ The network topology demonstrates some principles we employ in setting up our sy
 Domain | Quantity
 -- | --
 [`assist_satellite`](https://www.home-assistant.io/components/assist_satellite) | 4
-[`automation`](https://www.home-assistant.io/components/automation) | 150
-[`binary_sensor`](https://www.home-assistant.io/components/binary_sensor) | 180
-[`button`](https://www.home-assistant.io/components/button) | 236
+[`automation`](https://www.home-assistant.io/components/automation) | 149
+[`binary_sensor`](https://www.home-assistant.io/components/binary_sensor) | 181
+[`button`](https://www.home-assistant.io/components/button) | 235
 [`calendar`](https://www.home-assistant.io/components/calendar) | 7
 [`camera`](https://www.home-assistant.io/components/camera) | 7
 [`climate`](https://www.home-assistant.io/components/climate) | 6
@@ -43,9 +43,9 @@ Domain | Quantity
 [`input_number`](https://www.home-assistant.io/components/input_number) | 23
 [`input_select`](https://www.home-assistant.io/components/input_select) | 10
 [`input_text`](https://www.home-assistant.io/components/input_text) | 19
-[`light`](https://www.home-assistant.io/components/light) | 77
+[`light`](https://www.home-assistant.io/components/light) | 78
 [`lock`](https://www.home-assistant.io/components/lock) | 1
-[`media_player`](https://www.home-assistant.io/components/media_player) | 7
+[`media_player`](https://www.home-assistant.io/components/media_player) | 6
 [`notify`](https://www.home-assistant.io/components/notify) | 2
 [`number`](https://www.home-assistant.io/components/number) | 112
 [`person`](https://www.home-assistant.io/components/person) | 2
@@ -53,10 +53,10 @@ Domain | Quantity
 [`remote`](https://www.home-assistant.io/components/remote) | 4
 [`script`](https://www.home-assistant.io/components/script) | 14
 [`select`](https://www.home-assistant.io/components/select) | 101
-[`sensor`](https://www.home-assistant.io/components/sensor) | 861
+[`sensor`](https://www.home-assistant.io/components/sensor) | 854
 [`stt`](https://www.home-assistant.io/components/stt) | 1
 [`sun`](https://www.home-assistant.io/components/sun) | 1
-[`switch`](https://www.home-assistant.io/components/switch) | 137
+[`switch`](https://www.home-assistant.io/components/switch) | 135
 [`text`](https://www.home-assistant.io/components/text) | 35
 [`timer_list`](https://www.home-assistant.io/components/timer_list) | 4
 [`tts`](https://www.home-assistant.io/components/tts) | 1
@@ -64,7 +64,7 @@ Domain | Quantity
 [`vacuum`](https://www.home-assistant.io/components/vacuum) | 1
 [`weather`](https://www.home-assistant.io/components/weather) | 1
 [`zone`](https://www.home-assistant.io/components/zone) | 17
-Total | 2248
+Total | 2238
 
 ## Core Integrations
 - [AdGuard](https://home-assistant.io/integrations/adguard)
