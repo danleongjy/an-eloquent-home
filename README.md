@@ -24,7 +24,7 @@ The network topology demonstrates some principles we employ in setting up our sy
 Domain | Quantity
 -- | --
 [`assist_satellite`](https://www.home-assistant.io/components/assist_satellite) | 4
-[`automation`](https://www.home-assistant.io/components/automation) | 149
+[`automation`](https://www.home-assistant.io/components/automation) | 150
 [`binary_sensor`](https://www.home-assistant.io/components/binary_sensor) | 181
 [`button`](https://www.home-assistant.io/components/button) | 236
 [`calendar`](https://www.home-assistant.io/components/calendar) | 7
@@ -64,7 +64,7 @@ Domain | Quantity
 [`vacuum`](https://www.home-assistant.io/components/vacuum) | 1
 [`weather`](https://www.home-assistant.io/components/weather) | 1
 [`zone`](https://www.home-assistant.io/components/zone) | 17
-Total | 2249
+Total | 2250
 
 ## Core Integrations
 - [AdGuard](https://home-assistant.io/integrations/adguard)

@@ -8688,3 +8688,29 @@
       occupancy_helper: input_boolean.parents_room_occupancy
       last_motion_helper: input_datetime.parents_room_last_motion_detected
       motion_sensor_delay: 70
+- id: '1798275370954'
+  alias: Elena's Room Wall Lamp Set Colour
+  description: Set Elena's Room Wall Lamp colour to a default when it is turned on,
+    since Varmblixt does not truly turn on until a colour is set.
+  triggers:
+  - trigger: light.turned_on
+    target:
+      device_id: debf92b23b17e680016174087410688e
+    options:
+      behavior: each
+      for:
+        hours: 0
+        minutes: 0
+        seconds: 1
+  conditions: []
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    target:
+      device_id: debf92b23b17e680016174087410688e
+    data:
+      rgb_color:
+      - 255
+      - 128
+      - 0
+  mode: single
