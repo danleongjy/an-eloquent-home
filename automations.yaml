@@ -1083,7 +1083,7 @@
           - automation.elis_room_motion_ac
           - automation.elis_room_motion_fan
           - automation.elis_room_motion_lights
-          - automation.elis_room_motion_floor_lamp
+          - automation.elis_room_motion_table_lamp
           - automation.kitchen_motion_lights
           - automation.kitchen_motion_fan
           - automation.kitchen_fan_motion_light
@@ -1199,7 +1199,7 @@
           - automation.elis_room_motion_ac
           - automation.elis_room_motion_fan
           - automation.elis_room_motion_lights
-          - automation.elis_room_motion_floor_lamp
+          - automation.elis_room_motion_table_lamp
           - automation.kitchen_motion_lights
           - automation.kitchen_motion_fan
           - automation.kitchen_fan_motion_light
@@ -1997,7 +1997,7 @@
       entities_list:
       - light.elis_room_lights
       - fan.elis_room_fan
-      - light.elis_room_floor_lamp
+      - light.elis_room_table_lamp
       respect_closed_doors: false
 - id: '1677909930165'
   alias: Eli's Room Motion Fan
@@ -2009,7 +2009,7 @@
       fan: fan.elis_room_fan
       entities_list:
       - light.elis_room_lights
-      - light.elis_room_floor_lamp
+      - light.elis_room_table_lamp
       - climate.elis_room_ac
       doors_list: []
       respect_closed_doors: false
@@ -2025,7 +2025,7 @@
       motion_sensor: binary_sensor.elis_room_radar_zone_1_occupancy
       lux_sensor: sensor.elis_room_radar_lux
       entities_list:
-      - light.elis_room_floor_lamp
+      - light.elis_room_table_lamp
       - fan.elis_room_fan
       - climate.elis_room_ac
       doors_list:
@@ -2046,7 +2046,7 @@
       - light.elis_room_lights
       - fan.elis_room_fan
       - climate.elis_room_ac
-      - light.elis_room_floor_lamp
+      - light.elis_room_table_lamp
 - id: '1677927683160'
   alias: Kitchen Motion Lights
   description: Set Kitchen Lights when motion is detected, depending on lux level
@@ -4718,14 +4718,14 @@
       blackout_hours_start: input_datetime.sleep_hours_start
       blackout_hours_end: input_datetime.sleep_hours_end
 - id: '1737111238720'
-  alias: Eli's Room Motion Floor Lamp
-  description: Set Eli's Room Floor Lamp when motion is detected, at least one door
+  alias: Eli's Room Motion Table Lamp
+  description: Set Eli's Room Table Lamp when motion is detected, at least one door
     is open and no devices are on, depending on lux level and time.
   use_blueprint:
     path: danleongjy/motion_lights.yaml
     input:
       lights_list:
-      - light.elis_room_floor_lamp
+      - light.elis_room_table_lamp
       motion_sensor: binary_sensor.elis_room_radar_zone_1_occupancy
       lux_sensor: sensor.elis_room_radar_lux
       entities_list:
@@ -4750,7 +4750,7 @@
         - condition: state
           entity_id:
           - light.elis_room_lights
-          - light.elis_room_floor_lamp
+          - light.elis_room_table_lamp
           state: 'off'
         then:
         - action: script.lights_controller
@@ -4758,7 +4758,7 @@
           data:
             lights:
             - light.elis_room_lights
-            - light.elis_room_floor_lamp
+            - light.elis_room_table_lamp
             command: lights_on
         else:
         - action: script.lights_controller
@@ -4766,7 +4766,7 @@
           data:
             lights:
             - light.elis_room_lights
-            - light.elis_room_floor_lamp
+            - light.elis_room_table_lamp
             command: lights_off
       action_button_up_long:
       - if:
@@ -4782,7 +4782,7 @@
               data:
                 lights:
                 - light.elis_room_lights
-                - light.elis_room_floor_lamp
+                - light.elis_room_table_lamp
                 command: lights_darken
             - delay: 1
             while:
@@ -4797,7 +4797,7 @@
               data:
                 lights:
                 - light.elis_room_lights
-                - light.elis_room_floor_lamp
+                - light.elis_room_table_lamp
                 command: lights_brighten
             - delay: 1
             while:
@@ -7618,7 +7618,7 @@
       motion_sensor: binary_sensor.elis_room_radar_zone_1_occupancy
       entities_list:
       - light.elis_room_lights
-      - light.elis_room_floor_lamp
+      - light.elis_room_table_lamp
       - fan.elis_room_fan
       - climate.elis_room_ac
       doors_list:
