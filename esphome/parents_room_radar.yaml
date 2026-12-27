@@ -1,38 +1,28 @@
 substitutions:
   name: parents_room_radar
   friendly_name: Parents' Room Radar
-  illuminance_update_interval: "2s"
+  wifi_fast_connect: 'true'
   log_level: INFO
 packages:
-  EverythingSmartTechnology.Everything_Presence_Lite: github://everythingsmarthome/everything-presence-lite/everything-presence-lite-ha.yaml@main
-  epl_target_sensors_internal: !include packages/epl_target_sensors_internal.yaml
-  philips_shaver: !include packages/philips_shaver.yaml
+  Athom_Technology.Presence_Sensor: github://athom-tech/athom-configs/athom-presence-sensor.yaml
 esphome:
   name: ${name}
   name_add_mac_suffix: false
   friendly_name: ${friendly_name}
 api:
   encryption:
-    key: !secret parents_room_radar_api_key
-  actions: !remove set_update_manifest
+    key: !secret living_room_radar_api_key
 
 ota:
-  - id: !extend ota_esphome
-    encryption:
-    
+  - platform: esphome
+    encryption: 
+      
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
-
   manual_ip:
-    static_ip: 192.168.18.55
+    static_ip: 192.168.18.50
     gateway: 192.168.18.1
     subnet: 255.255.255.0
 
-sensor:
-  - id: !extend illuminance_sensor
-    name: Lux
-    filters:
-      - lambda: "return 5 * x + id(illuminance_offset_ui).state;"
-
-interval: !remove
+web_server: !remove

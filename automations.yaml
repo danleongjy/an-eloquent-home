@@ -794,7 +794,7 @@
     id: door_open
     trigger: state
   - entity_id:
-    - binary_sensor.parents_room_radar_zone_1_occupancy
+    - binary_sensor.parents_room_radar_occupancy
     to:
     - 'on'
     id: parents_room_motion
@@ -1881,7 +1881,7 @@
   use_blueprint:
     path: danleongjy/motion_fan.yaml
     input:
-      motion_sensor: binary_sensor.parents_room_radar_zone_1_occupancy
+      motion_sensor: binary_sensor.parents_room_radar_occupancy
       fan: fan.parents_room_fan
       entities_list:
       - light.parents_room_lights
@@ -1897,7 +1897,7 @@
   use_blueprint:
     path: danleongjy/motion_ac.yaml
     input:
-      motion_sensor: binary_sensor.parents_room_radar_zone_1_occupancy
+      motion_sensor: binary_sensor.parents_room_radar_occupancy
       ac: climate.parents_room_ac
       entities_list:
       - light.parents_room_lights
@@ -1912,8 +1912,8 @@
     input:
       lights_list:
       - light.parents_room_lights
-      motion_sensor: binary_sensor.parents_room_radar_zone_1_occupancy
-      lux_sensor: sensor.parents_room_radar_lux
+      motion_sensor: binary_sensor.parents_room_radar_occupancy
+      lux_sensor: sensor.parents_room_radar_lux_calibrated
       entities_list:
       - light.parents_room_bedside_lamp
       - fan.parents_room_fan
@@ -2126,6 +2126,7 @@
       - light.playroom_lights
       - fan.playroom_fan
       - light.playroom_fan_light
+      - light.playroom_floor_lamp
 - id: '1678323204367'
   alias: Yard Motion Light
   description: Control the Yard Light when motion is detected, depending on lux level
@@ -2159,8 +2160,8 @@
     input:
       lights_list:
       - light.living_room_lights
-      motion_sensor: binary_sensor.living_room_radar_occupancy
-      lux_sensor: sensor.living_room_radar_lux_calibrated
+      motion_sensor: binary_sensor.living_room_radar_zone_1_occupancy
+      lux_sensor: sensor.living_room_radar_lux
       blackout_hours_start: input_datetime.dim_hours_start
       lights_debounce: false
 - id: '1679619511575'
@@ -2172,8 +2173,8 @@
     input:
       lights_list:
       - light.living_room_accent_lights
-      motion_sensor: binary_sensor.living_room_radar_occupancy
-      lux_sensor: sensor.living_room_radar_lux_calibrated
+      motion_sensor: binary_sensor.living_room_radar_zone_1_occupancy
+      lux_sensor: sensor.living_room_radar_lux
       blackout_hours_start: input_datetime.dim_hours_end
       doors_list: []
       lights_debounce: true
@@ -2184,7 +2185,7 @@
   use_blueprint:
     path: danleongjy/motion_timeout.yaml
     input:
-      motion_sensor: binary_sensor.living_room_radar_occupancy
+      motion_sensor: binary_sensor.living_room_radar_zone_1_occupancy
       turnoff_entities_list:
       - light.living_room_lights
       - light.living_room_accent_lights
@@ -2238,7 +2239,7 @@
   use_blueprint:
     path: danleongjy/motion_fan.yaml
     input:
-      motion_sensor: binary_sensor.living_room_radar_occupancy
+      motion_sensor: binary_sensor.living_room_radar_zone_1_occupancy
       fan: fan.living_room_fan
       entities_list:
       - light.living_room_lights
@@ -2302,7 +2303,7 @@
   use_blueprint:
     path: danleongjy/motion_ac.yaml
     input:
-      motion_sensor: binary_sensor.living_room_radar_occupancy
+      motion_sensor: binary_sensor.living_room_radar_zone_1_occupancy
       ac: climate.living_room_ac
       entities_list:
       - light.living_room_lights
@@ -7083,8 +7084,8 @@
     input:
       lights_list:
       - light.parents_room_bedside_lamp
-      motion_sensor: binary_sensor.parents_room_radar_zone_1_occupancy
-      lux_sensor: sensor.parents_room_radar_lux
+      motion_sensor: binary_sensor.parents_room_radar_occupancy
+      lux_sensor: sensor.parents_room_radar_lux_calibrated
       entities_list:
       - light.parents_room_lights
       - fan.parents_room_fan
@@ -7279,11 +7280,11 @@
     - binary_sensor.study_room_radar_occupancy
     - binary_sensor.kitchen_radar_occupancy
     - binary_sensor.dining_room_radar_zone_1_occupancy
-    - binary_sensor.living_room_radar_occupancy
+    - binary_sensor.living_room_radar_zone_1_occupancy
     id: motion
   - trigger: template
     value_template: '    {{ ''on'' not in [states(''binary_sensor.dining_room_radar_zone_1_occupancy''),
-      states(''binary_sensor.living_room_radar_occupancy''), states(''binary_sensor.study_room_radar_occupancy''),
+      states(''binary_sensor.living_room_radar_zone_1_occupancy''), states(''binary_sensor.study_room_radar_occupancy''),
       states(''binary_sensor.kitchen_radar_occupancy'') ] }}'
     for:
       hours: 0
@@ -7311,7 +7312,7 @@
         - condition: or
           conditions:
           - condition: state
-            entity_id: binary_sensor.living_room_radar_occupancy
+            entity_id: binary_sensor.living_room_radar_zone_1_occupancy
             state:
             - 'on'
           - condition: state
@@ -7385,7 +7386,7 @@
           state:
           - 'off'
         - condition: state
-          entity_id: binary_sensor.living_room_radar_occupancy
+          entity_id: binary_sensor.living_room_radar_zone_1_occupancy
           state:
           - 'off'
         - condition: state
@@ -7433,7 +7434,7 @@
           state:
           - 'off'
         - condition: state
-          entity_id: binary_sensor.living_room_radar_occupancy
+          entity_id: binary_sensor.living_room_radar_zone_1_occupancy
           state:
           - 'off'
         - condition: or
@@ -7490,7 +7491,7 @@
         - condition: or
           conditions:
           - condition: state
-            entity_id: binary_sensor.living_room_radar_occupancy
+            entity_id: binary_sensor.living_room_radar_zone_1_occupancy
             state:
             - 'on'
           - condition: state
@@ -7537,7 +7538,7 @@
           state:
           - 'off'
         - condition: state
-          entity_id: binary_sensor.living_room_radar_occupancy
+          entity_id: binary_sensor.living_room_radar_zone_1_occupancy
           state:
           - 'off'
         - condition: state
@@ -7631,7 +7632,7 @@
     input:
       room:
       - parents_room
-      motion_sensor: binary_sensor.parents_room_radar_zone_1_occupancy
+      motion_sensor: binary_sensor.parents_room_radar_occupancy
       entities_list:
       - light.parents_room_lights
       - light.parents_room_bedside_lamp
@@ -7749,7 +7750,7 @@
     input:
       room:
       - living_room
-      motion_sensor: binary_sensor.living_room_radar_occupancy
+      motion_sensor: binary_sensor.living_room_radar_zone_1_occupancy
       entities_list:
       - light.living_room_lights
       - light.living_room_pendant_light_entity
@@ -7779,7 +7780,7 @@
       curtains: cover.parents_room_curtains
       windows: binary_sensor.parents_room_windows
       doors: binary_sensor.parents_room_doors
-      motion: binary_sensor.parents_room_radar_zone_1_occupancy
+      motion: binary_sensor.parents_room_radar_occupancy
       sleep_hours_start: input_datetime.wind_down
 - id: '1772334104585'
   alias: Study Table Display
@@ -8269,6 +8270,7 @@
       lights_debounce: false
       lights_list:
       - light.playroom_fan_light
+      - light.playroom_floor_lamp
       motion_sensor: binary_sensor.playroom_radar_occupancy
       lux_sensor: sensor.playroom_radar_lux
 - id: '1787914580216'
@@ -8323,7 +8325,7 @@
     target:
       entity_id:
       - binary_sensor.dining_room_radar_zone_1_occupancy
-      - binary_sensor.living_room_radar_occupancy
+      - binary_sensor.living_room_radar_zone_1_occupancy
       - binary_sensor.kitchen_radar_occupancy
       - binary_sensor.playroom_radar_occupancy
     options:
@@ -8333,7 +8335,7 @@
     target:
       entity_id:
       - binary_sensor.dining_room_radar_zone_1_occupancy
-      - binary_sensor.living_room_radar_occupancy
+      - binary_sensor.living_room_radar_zone_1_occupancy
       - binary_sensor.kitchen_radar_occupancy
       - binary_sensor.playroom_radar_occupancy
     options:
@@ -8384,7 +8386,7 @@
         target:
           entity_id:
           - binary_sensor.dining_room_radar_zone_1_occupancy
-          - binary_sensor.living_room_radar_occupancy
+          - binary_sensor.living_room_radar_zone_1_occupancy
           - binary_sensor.kitchen_radar_occupancy
           - binary_sensor.playroom_radar_occupancy
           - binary_sensor.study_room_radar_occupancy
@@ -8480,7 +8482,7 @@
               target:
                 entity_id:
                 - binary_sensor.dining_room_radar_zone_1_occupancy
-                - binary_sensor.living_room_radar_occupancy
+                - binary_sensor.living_room_radar_zone_1_occupancy
                 - binary_sensor.kitchen_radar_occupancy
                 - binary_sensor.playroom_radar_occupancy
               options:
@@ -8687,7 +8689,7 @@
     path: AlexanderBabel/occupancy.yaml
     input:
       door_sensor: binary_sensor.parents_room_doors
-      motion_sensor: binary_sensor.parents_room_radar_zone_1_occupancy
+      motion_sensor: binary_sensor.parents_room_radar_occupancy
       occupancy_helper: input_boolean.parents_room_occupancy
       last_motion_helper: input_datetime.parents_room_last_motion_detected
       motion_sensor_delay: 70

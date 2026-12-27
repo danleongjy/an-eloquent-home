@@ -6368,7 +6368,7 @@
                         },
                         {
                           "type": "custom:button-card",
-                          "entity": "binary_sensor.living_room_radar_occupancy",
+                          "entity": "binary_sensor.living_room_radar_zone_1_occupancy",
                           "template": "sensor_motion"
                         },
                         {
@@ -6736,7 +6736,7 @@
                         },
                         {
                           "type": "custom:button-card",
-                          "entity": "sensor.living_room_radar_lux_calibrated",
+                          "entity": "sensor.living_room_radar_lux",
                           "template": "sensor_lux"
                         },
                         {
@@ -6746,7 +6746,7 @@
                         },
                         {
                           "type": "custom:button-card",
-                          "entity": "sensor.parents_room_radar_lux",
+                          "entity": "sensor.parents_room_radar_lux_calibrated",
                           "template": "sensor_lux"
                         },
                         {
@@ -7139,7 +7139,7 @@
                         },
                         {
                           "type": "custom:button-card",
-                          "entity": "binary_sensor.living_room_radar_occupancy",
+                          "entity": "binary_sensor.living_room_radar_zone_1_occupancy",
                           "template": "sensor_motion"
                         },
                         {
@@ -7166,7 +7166,7 @@
                         },
                         {
                           "type": "custom:button-card",
-                          "entity": "sensor.living_room_radar_lux_calibrated",
+                          "entity": "sensor.living_room_radar_lux",
                           "template": "sensor_lux"
                         }
                       ]
@@ -7257,7 +7257,7 @@
                         },
                         {
                           "type": "custom:button-card",
-                          "entity": "sensor.parents_room_radar_lux",
+                          "entity": "sensor.parents_room_radar_lux_calibrated",
                           "template": "sensor_lux"
                         }
                       ]
@@ -16972,7 +16972,7 @@
                   "cards": [
                     {
                       "type": "custom:button-card",
-                      "entity": "binary_sensor.living_room_radar_occupancy",
+                      "entity": "binary_sensor.living_room_radar_zone_1_occupancy",
                       "template": "square_cell_background"
                     },
                     {
@@ -16999,7 +16999,7 @@
                     },
                     {
                       "type": "custom:button-card",
-                      "entity": "sensor.living_room_radar_lux_calibrated",
+                      "entity": "sensor.living_room_radar_lux",
                       "template": "square_cell_background",
                       "show_state": true
                     }
@@ -17403,7 +17403,7 @@
                   "cards": [
                     {
                       "type": "custom:button-card",
-                      "entity": "binary_sensor.parents_room_radar_zone_1_occupancy",
+                      "entity": "binary_sensor.parents_room_radar_occupancy",
                       "template": "square_cell_background"
                     },
                     {
@@ -17444,7 +17444,7 @@
                     },
                     {
                       "type": "custom:button-card",
-                      "entity": "sensor.parents_room_radar_lux",
+                      "entity": "sensor.parents_room_radar_lux_calibrated",
                       "template": "square_cell_background",
                       "show_state": true
                     }
@@ -17634,11 +17634,16 @@
                       "type": "conditional",
                       "conditions": [
                         {
-                          "condition": "state",
-                          "entity": "sensor.philips_shaver_activity",
-                          "state_not": [
-                            "unavailable",
-                            "unknown"
+                          "condition": "not",
+                          "conditions": [
+                            {
+                              "condition": "state",
+                              "entity_id": "sensor.philips_shaver_activity",
+                              "state": [
+                                "unavailable",
+                                "unknown"
+                              ]
+                            }
                           ]
                         }
                       ],
