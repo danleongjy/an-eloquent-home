@@ -69,7 +69,7 @@
       {% endif %}
     attributes: >
       {% set ns = namespace(output = []) %}
-      {% for window in ['yard_window','elenas_room_windows','elis_room_windows','dining_room_windows','living_room_windows','study_room_windows','parents_roon_windows','kitchen_window'] %}
+      {% for window in ['yard_window','elenas_room_windows','elis_room_windows','dining_room_windows','living_room_windows','study_room_windows','parents_room_windows','kitchen_window'] %}
         {%- if is_state('binary_sensor.' + window, 'on') %}
           {%- if states('sensor.local_rainfall') | float(0) > 1 or 'Thunder' in states('sensor.local_two_hour_forecast') %}
             {% set ns.output = ns.output + [(window.split('_w')[0], 'alert')] %}

@@ -2126,7 +2126,6 @@
       - light.playroom_lights
       - fan.playroom_fan
       - light.playroom_fan_light
-      - light.playroom_floor_lamp
 - id: '1678323204367'
   alias: Yard Motion Light
   description: Control the Yard Light when motion is detected, depending on lux level
@@ -8270,7 +8269,6 @@
       lights_debounce: false
       lights_list:
       - light.playroom_fan_light
-      - light.playroom_floor_lamp
       motion_sensor: binary_sensor.playroom_radar_occupancy
       lux_sensor: sensor.playroom_radar_lux
 - id: '1787914580216'
@@ -8695,8 +8693,8 @@
       motion_sensor_delay: 70
 - id: '1798275370954'
   alias: Elena's Room Wall Lamp Set Colour
-  description: Set Elena's Room Wall Lamp colour to a default when it is turned on,
-    since Varmblixt does not truly turn on until a colour is set.
+  description: Set Elena's Room Wall Lamp colour to the last saved colour when it
+    is turned on, since Varmblixt does not truly turn on until a colour is set.
   triggers:
   - trigger: light.turned_on
     target:
@@ -8707,15 +8705,44 @@
         hours: 0
         minutes: 0
         seconds: 1
+    id: generated-jFCV
+  - trigger: state
+    entity_id:
+    - light.elenas_room_wall_lamp
+    attribute: rgb_color
+    id: generated-7QKN
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 10
   conditions: []
   actions:
-  - action: light.turn_on
-    metadata: {}
-    target:
-      device_id: debf92b23b17e680016174087410688e
-    data:
-      rgb_color:
-      - 170
-      - 60
-      - 255
+  - choose:
+    - conditions:
+      - condition: trigger
+        id:
+        - generated-jFCV
+      sequence:
+      - action: light.turn_on
+        metadata: {}
+        target:
+          device_id: debf92b23b17e680016174087410688e
+        data:
+          rgb_color: '{{ states(''input_text.elenas_room_wall_lamp_colour'')[1:-1].split('',
+            '') | map(''int'') | list }}'
+    - conditions:
+      - condition: trigger
+        id:
+        - generated-7QKN
+      sequence:
+      - condition: template
+        value_template: '{{ state_attr(''light.elenas_room_wall_lamp'', ''rgb_color'')
+          is not none }}'
+        alias: If rgb_color of the light is defined
+      - action: input_text.set_value
+        metadata: {}
+        target:
+          entity_id: input_text.elenas_room_wall_lamp_colour
+        data:
+          value: '{{ state_attr(''light.elenas_room_wall_lamp'', ''rgb_color'') }}'
   mode: single
