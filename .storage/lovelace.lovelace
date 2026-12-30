@@ -615,21 +615,17 @@
             "navigation_path": "/lovelace/dishwasher"
           }
         },
-        "rice_cooker_more_info": {
-          "template": "square_cell",
-          "tap_action": {
-            "action": "navigate",
-            "navigation_path": "/lovelace/kitchen_appliances"
-          },
-          "double_tap_action": {
-            "action": "toggle"
-          }
-        },
         "stove_more_info": {
           "template": "square_cell",
           "tap_action": {
             "action": "navigate",
             "navigation_path": "/lovelace/kitchen_appliances"
+          }
+        },
+        "kitchen_appliance_more_info": {
+          "template": "stove_more_info",
+          "double_tap_action": {
+            "action": "toggle"
           }
         },
         "vacuum_more_info": {
@@ -2092,12 +2088,12 @@
               "Off": {
                 "type": "custom:button-card",
                 "entity": "switch.rice_cooker",
-                "template": "rice_cooker_more_info"
+                "template": "kitchen_appliance_more_info"
               },
               "Cooking": {
                 "type": "custom:button-card",
                 "entity": "binary_sensor.rice_cooker_running",
-                "template": "rice_cooker_more_info",
+                "template": "kitchen_appliance_more_info",
                 "label": "Cook",
                 "show_label": true,
                 "styles": {
@@ -2111,7 +2107,7 @@
               "Warming": {
                 "type": "custom:button-card",
                 "entity": "binary_sensor.rice_cooker_running",
-                "template": "rice_cooker_more_info",
+                "template": "kitchen_appliance_more_info",
                 "label": "Warm",
                 "show_label": true,
                 "styles": {
@@ -2125,7 +2121,68 @@
               "Standby": {
                 "type": "custom:button-card",
                 "entity": "switch.rice_cooker",
-                "template": "rice_cooker_more_info",
+                "template": "kitchen_appliance_more_info",
+                "label": "...",
+                "show_label": true,
+                "styles": {
+                  "label": [
+                    {
+                      "color": "var(--state-binary-sensor-color)"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "pressure_cooker": {
+          "card": {
+            "type": "custom:state-switch",
+            "entity": "sensor.pressure_cooker_status",
+            "default": "disabled",
+            "states": {
+              "disabled": {
+                "type": "custom:button-card",
+                "entity": "switch.pressure_cooker",
+                "template": "error"
+              },
+              "Off": {
+                "type": "custom:button-card",
+                "entity": "switch.pressure_cooker",
+                "template": "kitchen_appliance_more_info"
+              },
+              "Cooking": {
+                "type": "custom:button-card",
+                "entity": "switch.pressure_cooker",
+                "template": "kitchen_appliance_more_info",
+                "label": "Cook",
+                "show_label": true,
+                "styles": {
+                  "label": [
+                    {
+                      "color": "[[[\n  if (states['switch.pressure_cooker'].state == 'on') {\n    return 'var(--state-binary-sensor-color)'\n  } else {\n    return 'var(--state-inactive-color)'\n  }\n]]]\n"
+                    }
+                  ]
+                }
+              },
+              "Warming": {
+                "type": "custom:button-card",
+                "entity": "switch.pressure_cooker",
+                "template": "kitchen_appliance_more_info",
+                "label": "Warm",
+                "show_label": true,
+                "styles": {
+                  "label": [
+                    {
+                      "color": "[[[\n  if (states['switch.pressure_cooker'].state == 'on') {\n    return 'var(--state-binary-sensor-color)'\n  } else {\n    return 'var(--state-inactive-color)'\n  }\n]]]\n"
+                    }
+                  ]
+                }
+              },
+              "Standby": {
+                "type": "custom:button-card",
+                "entity": "switch.pressure_cooker",
+                "template": "kitchen_appliance_more_info",
                 "label": "...",
                 "show_label": true,
                 "styles": {
@@ -2206,22 +2263,33 @@
                     "template": "rice_cooker"
                   },
                   "not_on": {
-                    "type": "custom:button-card",
-                    "template": "square_cell",
-                    "icon": "mdi:pot-steam",
-                    "tap_action": {
-                      "action": "navigate",
-                      "navigation_path": "/lovelace/kitchen_appliances"
-                    },
-                    "hold_action": {
-                      "action": "none"
-                    },
-                    "styles": {
-                      "icon": [
-                        {
-                          "color": "[[[ return 'var(--state-inactive-color)' ]]]"
+                    "type": "custom:state-switch",
+                    "entity": "switch.pressure_cooker",
+                    "default": "not_on",
+                    "states": {
+                      "on": {
+                        "type": "custom:decluttering-card",
+                        "template": "pressure_cooker"
+                      },
+                      "not_on": {
+                        "type": "custom:button-card",
+                        "template": "square_cell",
+                        "icon": "mdi:pot-steam",
+                        "tap_action": {
+                          "action": "navigate",
+                          "navigation_path": "/lovelace/kitchen_appliances"
+                        },
+                        "hold_action": {
+                          "action": "none"
+                        },
+                        "styles": {
+                          "icon": [
+                            {
+                              "color": "[[[ return 'var(--state-inactive-color)' ]]]"
+                            }
+                          ]
                         }
-                      ]
+                      }
                     }
                   }
                 }
@@ -15629,7 +15697,7 @@
                         "grid-template-rows": "1fr"
                       },
                       {
-                        "grid-template-columns": "56px 1fr 12% 12% 4% 12% 12% 12% 2%"
+                        "grid-template-columns": "56px 1fr 12% 12% 2% 12% 12% 12% 2%"
                       }
                     ],
                     "icon": [
@@ -16024,7 +16092,29 @@
                       "hide_name": true,
                       "state_size": "24",
                       "state_adaptive_color": true,
-                      "show_trend_icon": false
+                      "show_trend_icon": false,
+                      "state_map": [
+                        {
+                          "value": "Off",
+                          "label": "Off",
+                          "color": "var(--state-inactive-color)"
+                        },
+                        {
+                          "value": "Standby",
+                          "label": "Standby",
+                          "color": "lightblue"
+                        },
+                        {
+                          "value": "Cooking",
+                          "label": "Cooking",
+                          "color": "var(--state-binary-sensor-color)"
+                        },
+                        {
+                          "value": "Warming",
+                          "label": "Warming",
+                          "color": "orange"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -16154,7 +16244,29 @@
                       "hide_name": true,
                       "state_size": "24",
                       "state_adaptive_color": true,
-                      "show_trend_icon": false
+                      "show_trend_icon": false,
+                      "state_map": [
+                        {
+                          "value": "Off",
+                          "label": "Off",
+                          "color": "var(--state-inactive-color)"
+                        },
+                        {
+                          "value": "Standby",
+                          "label": "Standby",
+                          "color": "lightblue"
+                        },
+                        {
+                          "value": "Cooking",
+                          "label": "Cooking",
+                          "color": "var(--state-binary-sensor-color)"
+                        },
+                        {
+                          "value": "Warming",
+                          "label": "Warming",
+                          "color": "orange"
+                        }
+                      ]
                     }
                   ]
                 }
