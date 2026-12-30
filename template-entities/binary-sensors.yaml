@@ -71,3 +71,23 @@
       unique_id: binary_sensor.vacuum_battery_charging
       state: "{{ trigger.from_state.state | float(0) < trigger.to_state.state | float(0) }}"
       availability: "{{ not states('sensor.valetudo_hestia_battery_level') in ['unavailable','unknown'] }}"
+      
+- trigger: 
+    - platform: state
+      entity_id: sensor.lg_washer_status
+      from:
+        - Spinning
+        - End
+      to:
+        - 'Off'
+        - Ready
+      id: finished
+    - platform: state
+      entity_id: binary_sensor.washer_door
+      from: 'off'
+      to: 'on'
+      id: opened
+  binary_sensor:
+    - name: Washer Load Clean
+      unique_id: binary_sensor.washer_load_clean
+      state: "{{ trigger.id == 'finished' }}"

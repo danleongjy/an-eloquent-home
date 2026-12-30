@@ -389,14 +389,15 @@
     when washer is unloaded
   triggers:
   - entity_id:
-    - input_boolean.washer_load_clean
+    - binary_sensor.washer_load_clean
     trigger: state
   conditions: []
   actions:
   - if:
     - condition: state
-      entity_id: input_boolean.washer_load_clean
-      state: 'on'
+      entity_id: binary_sensor.washer_load_clean
+      state:
+      - 'on'
     then:
     - data:
         title: Please unload laundry
@@ -994,45 +995,6 @@
       button_up_double_press: true
       button_down_double_press: true
       helper_double_press_delay: 700
-- id: '1661601576517'
-  alias: Washer Load Clean
-  description: Indicate when the washer load is clean and needs unloading
-  triggers:
-  - entity_id:
-    - sensor.lg_washer_status
-    id: finished
-    trigger: state
-    from:
-    - Spinning
-    - End
-    to:
-    - 'Off'
-    - Ready
-  - entity_id:
-    - binary_sensor.washer_door
-    from: 'off'
-    to: 'on'
-    id: opened
-    trigger: state
-  conditions: []
-  actions:
-  - if:
-    - condition: trigger
-      id: finished
-    then:
-    - condition: state
-      entity_id: binary_sensor.washer_door
-      state: 'off'
-    - data: {}
-      target:
-        entity_id: input_boolean.washer_load_clean
-      action: input_boolean.turn_on
-    else:
-    - data: {}
-      target:
-        entity_id: input_boolean.washer_load_clean
-      action: input_boolean.turn_off
-  mode: single
 - id: '1667350498199'
   alias: Home Mode
   description: Set automated controls and devices to Normal, Away or Party Modes
@@ -6738,7 +6700,7 @@
           int(0) > 0 }}{{ 's' if wash_time.hours | int(0) > 1 }}{{ ' and ' + wash_time.minutes
           + ' minute' }}{{ 's' if wash_time.minutes | int(0) > 1 }} and was completed
           {{ time_since(as_datetime(states('sensor.washer_last_wash_completed')))
-          }} ago.\n{{- 'Please unload the laundry.' if is_state('input_boolean.washer_load_clean',
+          }} ago.\n{{- 'Please unload the laundry.' if is_state('binary_sensor.washer_load_clean',
           'on') -}}\n{%- else -%}\n  {%- set countdown = namespace(hours = ((states('sensor.lg_washer_remaining_time')
           | float(0)) *60 // 60) | int(0) + max(0, (states('sensor.lg_washer_reserve_time')
           | int(0)) - 1),\n                               minutes = ((states('sensor.lg_washer_remaining_time')
@@ -8745,4 +8707,52 @@
           entity_id: input_text.elenas_room_wall_lamp_colour
         data:
           value: '{{ state_attr(''light.elenas_room_wall_lamp'', ''rgb_color'') }}'
+  mode: single
+- id: '1798636213205'
+  alias: Pressure Cooker
+  description: Turn on the Pressure Cooker based on lid status
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.pressure_cooker_lid
+    from:
+    - 'on'
+    to:
+    - 'off'
+    id: generated-oory
+  - trigger: state
+    entity_id:
+    - binary_sensor.pressure_cooker_lid
+    from:
+    - 'off'
+    to:
+    - 'on'
+    for:
+      hours: 0
+      minutes: 10
+      seconds: 0
+    id: generated-f9uw
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id:
+        - generated-oory
+      sequence:
+      - action: switch.turn_on
+        metadata: {}
+        target:
+          entity_id: switch.pressure_cooker
+        data: {}
+    - conditions:
+      - condition: trigger
+        id:
+        - generated-f9uw
+      sequence:
+      - action: switch.turn_off
+        metadata: {}
+        target:
+          entity_id: switch.pressure_cooker
+        data: {}
   mode: single

@@ -538,12 +538,23 @@ _CONFIG_AC0950 = DeviceModelConfig(
     unavailable_filters=[PhilipsApi.FILTER_NANOPROTECT_PREFILTER],
 )
 
-# AC29xx config (shared by AC2936, AC2939, AC2958, AC2959)
+# AC29xx config (shared by AC2936, AC2939, AC2958)
 _CONFIG_AC29XX = DeviceModelConfig(
     api_generation=ApiGeneration.GEN1,
     preset_modes=_AC29XX_PRESET_MODES,
     speeds=_AC29XX_SPEEDS,
     switches=[PhilipsApi.CHILD_LOCK],
+    lights=[PhilipsApi.DISPLAY_BACKLIGHT, PhilipsApi.LIGHT_BRIGHTNESS],
+    selects=[PhilipsApi.PREFERRED_INDEX],
+)
+
+# AC2959 config (same as AC29xx plus the Auto+ switch D03180 verified on
+# AC2959/53 Ms2106; gated on key presence in switch.py for older firmware).
+_CONFIG_AC2959 = DeviceModelConfig(
+    api_generation=ApiGeneration.GEN1,
+    preset_modes=_AC29XX_PRESET_MODES,
+    speeds=_AC29XX_SPEEDS,
+    switches=[PhilipsApi.CHILD_LOCK, PhilipsApi.NEW2_AUTO_PLUS_AI],
     lights=[PhilipsApi.DISPLAY_BACKLIGHT, PhilipsApi.LIGHT_BRIGHTNESS],
     selects=[PhilipsApi.PREFERRED_INDEX],
 )
@@ -568,10 +579,20 @@ _CONFIG_AC3039 = DeviceModelConfig(
     missed_package_count=10,
 )
 
-# AC305x config (shared by AC3055, AC3059)
+# AC3055 config (AC3059 uses _CONFIG_AC3059 with Allergy Sleep support)
 _CONFIG_AC305X = DeviceModelConfig(
     api_generation=ApiGeneration.GEN1,
     preset_modes=_AC305X_PRESET_MODES,
+    speeds=_AC305X_SPEEDS,
+    lights=[PhilipsApi.DISPLAY_BACKLIGHT, PhilipsApi.LIGHT_BRIGHTNESS],
+    selects=[PhilipsApi.GAS_PREFERRED_INDEX],
+)
+
+# AC3059 config (adds Allergy Sleep mode "AS"/"as", matching AC303x;
+# AC3055 remains on _CONFIG_AC305X because mode "AS" is unverified on AC3055).
+_CONFIG_AC3059 = DeviceModelConfig(
+    api_generation=ApiGeneration.GEN1,
+    preset_modes=_AC303X_PRESET_MODES,
     speeds=_AC305X_SPEEDS,
     lights=[PhilipsApi.DISPLAY_BACKLIGHT, PhilipsApi.LIGHT_BRIGHTNESS],
     selects=[PhilipsApi.GAS_PREFERRED_INDEX],
@@ -1007,7 +1028,7 @@ DEVICE_MODELS: dict[str, DeviceModelConfig] = {
     FanModel.AC2936: _CONFIG_AC29XX,
     FanModel.AC2939: _CONFIG_AC29XX,
     FanModel.AC2958: _CONFIG_AC29XX,
-    FanModel.AC2959: _CONFIG_AC29XX,
+    FanModel.AC2959: _CONFIG_AC2959,
     # =========================================================================
     # AC303x family
     # =========================================================================
@@ -1018,7 +1039,7 @@ DEVICE_MODELS: dict[str, DeviceModelConfig] = {
     # AC305x family
     # =========================================================================
     FanModel.AC3055: _CONFIG_AC305X,
-    FanModel.AC3059: _CONFIG_AC305X,
+    FanModel.AC3059: _CONFIG_AC3059,
     # =========================================================================
     # AC32xx family
     # =========================================================================
@@ -1425,6 +1446,44 @@ DEVICE_MODELS: dict[str, DeviceModelConfig] = {
         ],
     ),
     # =========================================================================
+    # AMF970 (4-in-1: purifier, fan, heater, humidifier; push-only firmware)
+    # =========================================================================
+    FanModel.AMF970: DeviceModelConfig(
+        api_generation=ApiGeneration.GEN3,
+        preset_modes=_AMFXXX_PRESET_MODES,
+        speeds=_AMFXXX_SPEEDS,
+        lights=[PhilipsApi.NEW2_DISPLAY_BACKLIGHT3],
+        switches=[
+            PhilipsApi.NEW2_BEEP,
+            PhilipsApi.NEW2_STANDBY_SENSORS,
+            PhilipsApi.NEW2_AUTO_PLUS_AI,
+        ],
+        selects=[
+            PhilipsApi.NEW2_GAS_PREFERRED_INDEX,
+            PhilipsApi.NEW2_FUNCTION_AMF970,
+        ],
+        humidifiers=[PhilipsApi.NEW2_HUMIDITY_TARGET_AMF970],
+        heaters=[PhilipsApi.NEW2_TARGET_TEMP_AMF970],
+        numbers=[
+            PhilipsApi.NEW2_OSCILLATION,
+            PhilipsApi.NEW2_TARGET_TEMP,
+        ],
+        oscillation={
+            PhilipsApi.NEW2_OSCILLATION: PhilipsApi.OSCILLATION_MAP5,
+        },
+        oscillation_is_angle=True,
+        # AMF970/10 software 1.2.7 (AWS_Philips_AIR_Combo@86) never answers a
+        # status read; it only pushes status to observers on a real state
+        # change. Toggling the beep setting (D03130, 0 = off, 100 = on) forces
+        # a full status push without blinking the display or mutating schedule
+        # registers (D03182). The two values are a (transient, resting) pair;
+        # after first contact the coordinator restores the last reported value.
+        status_nudge=[
+            (PhilipsApi.NEW2_BEEP, 0),
+            (PhilipsApi.NEW2_BEEP, 100),
+        ],
+    ),
+    # =========================================================================
     # CX3120
     # =========================================================================
     FanModel.CX3120: DeviceModelConfig(
@@ -1479,7 +1538,7 @@ DEVICE_MODELS: dict[str, DeviceModelConfig] = {
         unavailable_sensors=[PhilipsApi.NEW2_FAN_SPEED, PhilipsApi.NEW2_GAS],
         selects=[PhilipsApi.NEW2_TIMER2],
         numbers=[PhilipsApi.NEW2_TARGET_TEMP],
-        switches=[PhilipsApi.NEW2_CHILD_LOCK],
+        switches=[PhilipsApi.NEW2_CHILD_LOCK, PhilipsApi.NEW2_BEEP],
         heaters=[PhilipsApi.NEW2_TARGET_TEMP],
     ),
     # =========================================================================
@@ -1602,6 +1661,15 @@ DEVICE_MODELS: dict[str, DeviceModelConfig] = {
         },
         switches=[PhilipsApi.NEW2_BEEP],
         selects=[PhilipsApi.NEW2_TIMER2],
+        # CX3550/01 software 0.1.4 (AWS_Philips_AIR_Combo@86) never answers a
+        # status read; it only pushes status to observers on a real state
+        # change (same as CX5120 and CX7550). Changing the display backlight
+        # (D03105, 0 = off, 100 = on) forces a full status push. The two values
+        # are a (transient, resting) pair, see coordinator._build_status_nudge.
+        status_nudge=[
+            (PhilipsApi.NEW2_DISPLAY_BACKLIGHT2, 0),
+            (PhilipsApi.NEW2_DISPLAY_BACKLIGHT2, 100),
+        ],
     ),
     # =========================================================================
     # CX7550
@@ -1755,5 +1823,27 @@ DEVICE_MODELS: dict[str, DeviceModelConfig] = {
         ],
         binary_sensors=[PhilipsApi.NEW2_ERROR_CODE],
         humidifiers=[PhilipsApi.NEW2_HUMIDITY_TARGET2],
+        # HU5710/00 software 0.4.7 (AWS_Philips_AIR_Combo@86) never answers a
+        # status read; it only pushes status to observers on a real state
+        # change. Changing the beep setting (D03130) forces a full status push.
+        # The display backlight used by the HU1509 family is avoided here: that
+        # nudge left the display and the lamp off on this model. The two values
+        # are a (transient, resting) pair, see coordinator._build_status_nudge.
+        # It rests on "on", which is also what the firmware returns to by itself
+        # when the humidifier is switched off.
+        status_nudge=[
+            (PhilipsApi.NEW2_BEEP, 0),
+            (PhilipsApi.NEW2_BEEP, 100),
+        ],
     ),
 }
+
+
+def get_model_config(model: str) -> DeviceModelConfig:
+    """Return the device model configuration for a model identifier."""
+    model_family = model[:6]
+    if model in DEVICE_MODELS:
+        return DEVICE_MODELS[model]
+    if model_family in DEVICE_MODELS:
+        return DEVICE_MODELS[model_family]
+    return DeviceModelConfig(api_generation=ApiGeneration.GEN1)

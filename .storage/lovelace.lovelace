@@ -1999,7 +1999,7 @@
                 "styles": {
                   "card": [
                     {
-                      "background-color": "[[[\n  if (states['input_boolean.washer_load_clean'].state == 'on')\n    return '#b4fab4';\n  else\n    return 'var(--card-background-color)';\n]]]\n"
+                      "background-color": "[[[\n  if (states['binary_sensor.washer_load_clean'].state == 'on')\n    return '#b4fab4';\n  else\n    return 'var(--card-background-color)';\n]]]\n"
                     }
                   ]
                 }
@@ -2012,7 +2012,7 @@
                 "styles": {
                   "card": [
                     {
-                      "background-color": "[[[\n  if (states['input_boolean.washer_load_clean'].state == 'on')\n    return '#b4fab4';\n  else\n    return 'var(--card-background-color)';\n]]]\n"
+                      "background-color": "[[[\n  if (states['binary_sensor.washer_load_clean'].state == 'on')\n    return '#b4fab4';\n  else\n    return 'var(--card-background-color)';\n]]]\n"
                     }
                   ]
                 }
@@ -2186,6 +2186,49 @@
             }
           }
         },
+        "cooking": {
+          "card": {
+            "type": "custom:state-switch",
+            "entity": "switch.stove_main_power",
+            "default": "not_on",
+            "states": {
+              "on": {
+                "type": "custom:decluttering-card",
+                "template": "stove"
+              },
+              "not_on": {
+                "type": "custom:state-switch",
+                "entity": "switch.rice_cooker",
+                "default": "not_on",
+                "states": {
+                  "on": {
+                    "type": "custom:decluttering-card",
+                    "template": "rice_cooker"
+                  },
+                  "not_on": {
+                    "type": "custom:button-card",
+                    "template": "square_cell",
+                    "icon": "mdi:pot-steam",
+                    "tap_action": {
+                      "action": "navigate",
+                      "navigation_path": "/lovelace/kitchen_appliances"
+                    },
+                    "hold_action": {
+                      "action": "none"
+                    },
+                    "styles": {
+                      "icon": [
+                        {
+                          "color": "[[[ return 'var(--state-inactive-color)' ]]]"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "dishwasher": {
           "card": {
             "type": "custom:state-switch",
@@ -2228,31 +2271,6 @@
                   ]
                 }
               }
-            }
-          }
-        }
-      },
-      "apexcharts_card_templates": {
-        "standard": {
-          "header": {
-            "show": true,
-            "show_states": true,
-            "colorize_states": true
-          },
-          "graph_span": "4h",
-          "apex_config": {
-            "grid": {
-              "show": false
-            },
-            "chart": {
-              "stackOnlyBar": false
-            }
-          },
-          "all_series_config": {
-            "curve": "stepline",
-            "stroke_width": 2,
-            "show": {
-              "legend_value": false
             }
           }
         }
@@ -2936,7 +2954,7 @@
                           "height": "100%",
                           "width": "100%"
                         },
-                        "image": "/local/floorplan/pointers_transparent_background_20260826.png",
+                        "image": "/local/floorplan/pointers_transparent_background_20261230.png",
                         "tap_action": {
                           "action": "none"
                         },
@@ -3234,7 +3252,7 @@
                         "type": "custom:button-card",
                         "style": {
                           "top": "5%",
-                          "left": "5%",
+                          "left": "10%",
                           "height": "9%",
                           "width": "4.5%"
                         },
@@ -3272,20 +3290,10 @@
                         },
                         "style": {
                           "top": "5%",
-                          "left": "10%",
-                          "height": "9%",
-                          "width": "4.5%"
-                        }
-                      },
-                      {
-                        "type": "custom:decluttering-card",
-                        "style": {
-                          "top": "5%",
                           "left": "15%",
                           "height": "9%",
                           "width": "4.5%"
-                        },
-                        "template": "washer"
+                        }
                       },
                       {
                         "type": "custom:decluttering-card",
@@ -3295,13 +3303,23 @@
                           "height": "9%",
                           "width": "4.5%"
                         },
+                        "template": "washer"
+                      },
+                      {
+                        "type": "custom:decluttering-card",
+                        "style": {
+                          "top": "5%",
+                          "left": "25%",
+                          "height": "9%",
+                          "width": "4.5%"
+                        },
                         "template": "vacuum"
                       },
                       {
                         "type": "custom:button-card",
                         "style": {
                           "top": "5%",
-                          "left": "27.5%",
+                          "left": "32.5%",
                           "height": "9%",
                           "width": "4.5%"
                         },
@@ -3316,16 +3334,6 @@
                         },
                         "style": {
                           "top": "5%",
-                          "left": "32.5%",
-                          "height": "9%",
-                          "width": "4.5%"
-                        }
-                      },
-                      {
-                        "type": "custom:decluttering-card",
-                        "template": "rice_cooker",
-                        "style": {
-                          "top": "5%",
                           "left": "37.5%",
                           "height": "9%",
                           "width": "4.5%"
@@ -3333,13 +3341,13 @@
                       },
                       {
                         "type": "custom:decluttering-card",
+                        "template": "cooking",
                         "style": {
                           "top": "5%",
                           "left": "42.5%",
                           "height": "9%",
                           "width": "4.5%"
-                        },
-                        "template": "stove"
+                        }
                       },
                       {
                         "type": "custom:button-card",
@@ -4681,7 +4689,7 @@
                       }
                     ],
                     "image": {
-                      "media_content_id": "/local/floorplan/floorplan_pointers_boxes_20260826a.png",
+                      "media_content_id": "/local/floorplan/floorplan_pointers_boxes_20261230.png",
                       "media_content_type": "",
                       "metadata": {
                         "navigateIds": [
@@ -5318,45 +5326,8 @@
                             }
                           },
                           {
-                            "type": "custom:state-switch",
-                            "entity": "switch.stove_main_power",
-                            "default": "not_on",
-                            "states": {
-                              "on": {
-                                "type": "custom:decluttering-card",
-                                "template": "stove"
-                              },
-                              "not_on": {
-                                "type": "custom:state-switch",
-                                "entity": "switch.rice_cooker",
-                                "default": "not_on",
-                                "states": {
-                                  "on": {
-                                    "type": "custom:decluttering-card",
-                                    "template": "rice_cooker"
-                                  },
-                                  "not_on": {
-                                    "type": "custom:button-card",
-                                    "template": "square_cell",
-                                    "icon": "mdi:pot-steam",
-                                    "tap_action": {
-                                      "action": "navigate",
-                                      "navigation_path": "/lovelace/kitchen_appliances"
-                                    },
-                                    "hold_action": {
-                                      "action": "none"
-                                    },
-                                    "styles": {
-                                      "icon": [
-                                        {
-                                          "color": "[[[ return 'var(--state-inactive-color)' ]]]"
-                                        }
-                                      ]
-                                    }
-                                  }
-                                }
-                              }
-                            }
+                            "type": "custom:decluttering-card",
+                            "template": "cooking"
                           },
                           {
                             "type": "custom:button-card",
@@ -8400,6 +8371,11 @@
                         },
                         {
                           "type": "custom:button-card",
+                          "entity": "sensor.pressure_cooker_lqi",
+                          "template": "zigbee_router"
+                        },
+                        {
+                          "type": "custom:button-card",
                           "entity": "sensor.kitchen_lights_controller_lqi",
                           "template": "zigbee_endpoint"
                         },
@@ -8410,16 +8386,13 @@
                         },
                         {
                           "type": "custom:button-card",
-                          "entity": "sensor.dishwasher_door_lqi",
+                          "entity": "sensor.pressure_cooker_lid_lqi",
                           "template": "zigbee_endpoint"
                         },
                         {
                           "type": "custom:button-card",
-                          "color_type": "blank-card"
-                        },
-                        {
-                          "type": "custom:button-card",
-                          "color_type": "blank-card"
+                          "entity": "sensor.dishwasher_door_lqi",
+                          "template": "zigbee_endpoint"
                         },
                         {
                           "type": "custom:button-card",
@@ -9344,6 +9317,14 @@
                         },
                         {
                           "type": "custom:button-card",
+                          "entity": "sensor.pressure_cooker_lqi",
+                          "template": [
+                            "zigbee_router",
+                            "square_cell"
+                          ]
+                        },
+                        {
+                          "type": "custom:button-card",
                           "entity": "sensor.kitchen_lights_controller_lqi",
                           "template": [
                             "zigbee_endpoint",
@@ -9353,6 +9334,14 @@
                         {
                           "type": "custom:button-card",
                           "entity": "sensor.rice_cooker_lid_lqi",
+                          "template": [
+                            "zigbee_endpoint",
+                            "square_cell"
+                          ]
+                        },
+                        {
+                          "type": "custom:button-card",
+                          "entity": "sensor.pressure_cooker_lid_lqi",
                           "template": [
                             "zigbee_endpoint",
                             "square_cell"
@@ -15389,7 +15378,7 @@
                   "text_only": true,
                   "visibility": [
                     {
-                      "entity": "input_boolean.washer_load_clean",
+                      "entity": "binary_sensor.washer_load_clean",
                       "state": "on"
                     }
                   ]
@@ -15986,21 +15975,20 @@
                 },
                 {
                   "type": "tile",
-                  "entity": "select.rice_cooker_status",
-                  "name": " ",
-                  "vertical": false,
-                  "features_position": "bottom"
-                },
-                {
-                  "type": "tile",
                   "entity": "sensor.rice_cooker_latest_run_started",
                   "name": " ",
                   "vertical": false,
                   "features_position": "bottom"
                 },
                 {
+                  "type": "tile",
+                  "entity": "binary_sensor.rice_cooker_lid",
+                  "name": " ",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
                   "type": "custom:statistics-graph-chart-card",
-                  "card_header": "Rice Cooker Watts",
                   "card_padding": 10,
                   "show_grid": false,
                   "hours_to_show": 0.5,
@@ -16010,6 +15998,8 @@
                   "height": "auto",
                   "x_grid_style": "dashed",
                   "y_grid_style": "dashed",
+                  "state_layout": "horizontal",
+                  "chart_mode": "state_timeline",
                   "entities": [
                     {
                       "entity": "sensor.rice_cooker_watts",
@@ -16020,7 +16010,21 @@
                       "show_trend_icon": false,
                       "state_size": "24",
                       "graph_type": "step",
-                      "show_fill": false
+                      "show_fill": false,
+                      "show_graph": false,
+                      "align_state": "right"
+                    },
+                    {
+                      "entity": "select.rice_cooker_status",
+                      "statistic_id": null,
+                      "name": "Status",
+                      "color": "#378ADD",
+                      "graph_type": "state_strip",
+                      "show_color_dot": false,
+                      "hide_name": true,
+                      "state_size": "24",
+                      "state_adaptive_color": true,
+                      "show_trend_icon": false
                     }
                   ]
                 }
@@ -16031,10 +16035,143 @@
                   "state": "on"
                 }
               ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading_style": "title",
+                  "heading": "Pressure Cooker",
+                  "icon": "mdi:gauge"
+                },
+                {
+                  "type": "tile",
+                  "entity": "select.rice_cooker_status",
+                  "name": " ",
+                  "vertical": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "switch.turn_on",
+                    "service_data": {
+                      "entity_id": "switch.rice_cooker"
+                    }
+                  },
+                  "icon_tap_action": {
+                    "action": "more-info"
+                  },
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.pressure_cooker_lid",
+                  "name": " ",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.pressure_cooker_last_run_ended",
+                  "name": " ",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.pressure_cooker_last_run_duration",
+                  "name": " ",
+                  "vertical": false,
+                  "features_position": "bottom"
+                }
+              ],
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity_id": "switch.pressure_cooker",
+                  "state": [
+                    "off"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading_style": "title",
+                  "heading": "Pressure Cooker",
+                  "icon": "mdi:gauge"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.pressure_cooker_last_run_started",
+                  "name": " ",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.pressure_cooker_lid",
+                  "name": " ",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "custom:statistics-graph-chart-card",
+                  "card_padding": 10,
+                  "show_grid": false,
+                  "hours_to_show": 0.5,
+                  "points_per_hour": 60,
+                  "tooltip_match_axis": false,
+                  "tooltip_order": "default",
+                  "height": "auto",
+                  "x_grid_style": "dashed",
+                  "y_grid_style": "dashed",
+                  "state_layout": "horizontal",
+                  "chart_mode": "state_timeline",
+                  "entities": [
+                    {
+                      "entity": "sensor.pressure_cooker_watts",
+                      "name_position": "below",
+                      "show_color_dot": false,
+                      "state_adaptive_color": true,
+                      "hide_name": true,
+                      "show_trend_icon": false,
+                      "state_size": "24",
+                      "graph_type": "step",
+                      "show_fill": false,
+                      "show_graph": false,
+                      "align_state": "right"
+                    },
+                    {
+                      "entity": "sensor.pressure_cooker_status",
+                      "statistic_id": null,
+                      "name": "Status",
+                      "color": "#378ADD",
+                      "graph_type": "state_strip",
+                      "show_color_dot": false,
+                      "hide_name": true,
+                      "state_size": "24",
+                      "state_adaptive_color": true,
+                      "show_trend_icon": false
+                    }
+                  ]
+                }
+              ],
+              "visibility": [
+                {
+                  "condition": "state",
+                  "entity_id": "switch.pressure_cooker",
+                  "state": [
+                    "on"
+                  ]
+                }
+              ]
             }
           ],
-          "max_columns": 2,
-          "path": "kitchen_appliances"
+          "path": "kitchen_appliances",
+          "max_columns": 3
         },
         {
           "title": "Playroom",

@@ -25,8 +25,8 @@ Domain | Quantity
 -- | --
 [`assist_satellite`](https://www.home-assistant.io/components/assist_satellite) | 4
 [`automation`](https://www.home-assistant.io/components/automation) | 150
-[`binary_sensor`](https://www.home-assistant.io/components/binary_sensor) | 181
-[`button`](https://www.home-assistant.io/components/button) | 235
+[`binary_sensor`](https://www.home-assistant.io/components/binary_sensor) | 183
+[`button`](https://www.home-assistant.io/components/button) | 237
 [`calendar`](https://www.home-assistant.io/components/calendar) | 7
 [`camera`](https://www.home-assistant.io/components/camera) | 7
 [`climate`](https://www.home-assistant.io/components/climate) | 6
@@ -37,7 +37,7 @@ Domain | Quantity
 [`fan`](https://www.home-assistant.io/components/fan) | 9
 [`image`](https://www.home-assistant.io/components/image) | 5
 [`infrared`](https://www.home-assistant.io/components/infrared) | 4
-[`input_boolean`](https://www.home-assistant.io/components/input_boolean) | 12
+[`input_boolean`](https://www.home-assistant.io/components/input_boolean) | 11
 [`input_button`](https://www.home-assistant.io/components/input_button) | 1
 [`input_datetime`](https://www.home-assistant.io/components/input_datetime) | 20
 [`input_number`](https://www.home-assistant.io/components/input_number) | 23
@@ -52,11 +52,11 @@ Domain | Quantity
 [`radio_frequency`](https://www.home-assistant.io/components/radio_frequency) | 3
 [`remote`](https://www.home-assistant.io/components/remote) | 4
 [`script`](https://www.home-assistant.io/components/script) | 14
-[`select`](https://www.home-assistant.io/components/select) | 100
-[`sensor`](https://www.home-assistant.io/components/sensor) | 880
+[`select`](https://www.home-assistant.io/components/select) | 102
+[`sensor`](https://www.home-assistant.io/components/sensor) | 889
 [`stt`](https://www.home-assistant.io/components/stt) | 1
 [`sun`](https://www.home-assistant.io/components/sun) | 1
-[`switch`](https://www.home-assistant.io/components/switch) | 133
+[`switch`](https://www.home-assistant.io/components/switch) | 135
 [`text`](https://www.home-assistant.io/components/text) | 35
 [`timer_list`](https://www.home-assistant.io/components/timer_list) | 4
 [`tts`](https://www.home-assistant.io/components/tts) | 1
@@ -64,7 +64,7 @@ Domain | Quantity
 [`vacuum`](https://www.home-assistant.io/components/vacuum) | 1
 [`weather`](https://www.home-assistant.io/components/weather) | 1
 [`zone`](https://www.home-assistant.io/components/zone) | 17
-Total | 2265
+Total | 2281
 
 ## Core Integrations
 - [AdGuard](https://home-assistant.io/integrations/adguard)
