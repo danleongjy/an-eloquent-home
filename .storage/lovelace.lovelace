@@ -608,13 +608,6 @@
             }
           }
         },
-        "dishwasher_more_info": {
-          "template": "square_cell",
-          "tap_action": {
-            "action": "navigate",
-            "navigation_path": "/lovelace/dishwasher"
-          }
-        },
         "stove_more_info": {
           "template": "square_cell",
           "tap_action": {
@@ -2311,7 +2304,7 @@
               "off": {
                 "type": "custom:button-card",
                 "entity": "switch.dishwasher",
-                "template": "dishwasher_more_info",
+                "template": "kitchen_appliance_more_info",
                 "styles": {
                   "card": [
                     {
@@ -2328,7 +2321,7 @@
               "on": {
                 "type": "custom:button-card",
                 "entity": "switch.dishwasher",
-                "template": "dishwasher_more_info",
+                "template": "kitchen_appliance_more_info",
                 "label": "[[[\n  if (states['select.dishwasher_status'].state == 'Washing')\n    return 'Wash'\n  else if (states['select.dishwasher_status'].state == 'Cooling')\n    return 'Cool'\n  else if (states['select.dishwasher_status'].state == 'Standby')\n    return '...'\n  else\n    return ''\n]]]\n",
                 "show_label": true,
                 "styles": {
@@ -15457,126 +15450,6 @@
           "max_columns": 1
         },
         {
-          "title": "Dishwasher",
-          "path": "dishwasher",
-          "icon": "mdi:dishwasher",
-          "theme": "no_border",
-          "subview": true,
-          "badges": [],
-          "cards": [],
-          "type": "sections",
-          "sections": [
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "type": "tile",
-                  "entity": "select.dishwasher_status",
-                  "name": " ",
-                  "vertical": false,
-                  "features_position": "bottom"
-                },
-                {
-                  "type": "tile",
-                  "entity": "binary_sensor.dishwasher_door",
-                  "name": " ",
-                  "vertical": false,
-                  "features_position": "bottom"
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.dishwasher_latest_run_ended",
-                  "name": " ",
-                  "vertical": false,
-                  "features_position": "bottom"
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.dishwasher_latest_run_duration",
-                  "name": " ",
-                  "vertical": false,
-                  "features_position": "bottom"
-                }
-              ],
-              "visibility": [
-                {
-                  "entity": "switch.dishwasher",
-                  "state": "off"
-                }
-              ]
-            },
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "type": "tile",
-                  "entity": "select.dishwasher_status",
-                  "name": " ",
-                  "vertical": false,
-                  "features_position": "bottom"
-                },
-                {
-                  "type": "tile",
-                  "entity": "sensor.dishwasher_latest_run_started",
-                  "name": " ",
-                  "vertical": false,
-                  "features_position": "bottom"
-                },
-                {
-                  "type": "custom:statistics-graph-chart-card",
-                  "card_header": "Dishasher Watts",
-                  "card_padding": 10,
-                  "show_grid": false,
-                  "hours_to_show": 0.5,
-                  "points_per_hour": 60,
-                  "tooltip_match_axis": false,
-                  "tooltip_order": "default",
-                  "height": "auto",
-                  "x_grid_style": "dashed",
-                  "y_grid_style": "dashed",
-                  "entities": [
-                    {
-                      "entity": "sensor.dishwasher_watts",
-                      "name_position": "below",
-                      "show_color_dot": false,
-                      "state_adaptive_color": true,
-                      "hide_name": true,
-                      "show_trend_icon": false,
-                      "state_size": "24",
-                      "show_fill": false,
-                      "graph_type": "step"
-                    }
-                  ]
-                }
-              ],
-              "visibility": [
-                {
-                  "entity": "switch.dishwasher",
-                  "state": "on"
-                }
-              ]
-            },
-            {
-              "type": "grid",
-              "cards": [
-                {
-                  "type": "markdown",
-                  "content": "<ha-alert alert-type=\"success\">Dishwasher cooled down.  Please open dishwasher.</ha-alert>",
-                  "text_only": true
-                }
-              ],
-              "visibility": [
-                {
-                  "condition": "state",
-                  "entity": "switch.dishwasher_load_clean",
-                  "state": "on"
-                }
-              ]
-            }
-          ],
-          "max_columns": 1
-        },
-        {
           "title": "Kitchen Appliances",
           "icon": "mdi:pot-steam",
           "theme": "no_border",
@@ -15697,7 +15570,7 @@
                         "grid-template-rows": "1fr"
                       },
                       {
-                        "grid-template-columns": "56px 1fr 12% 12% 2% 12% 12% 12% 2%"
+                        "grid-template-columns": "56px 1fr 12% 12% 4% 12% 12% 12% 2%"
                       }
                     ],
                     "icon": [
@@ -16059,7 +15932,7 @@
                   "type": "custom:statistics-graph-chart-card",
                   "card_padding": 10,
                   "show_grid": false,
-                  "hours_to_show": 0.5,
+                  "hours_to_show": 2,
                   "points_per_hour": 60,
                   "tooltip_match_axis": false,
                   "tooltip_order": "default",
@@ -16076,11 +15949,13 @@
                       "state_adaptive_color": true,
                       "hide_name": true,
                       "show_trend_icon": false,
-                      "state_size": "24",
                       "graph_type": "step",
                       "show_fill": false,
                       "show_graph": false,
-                      "align_state": "right"
+                      "align_state": "right",
+                      "tap_action": {
+                        "action": "more-info"
+                      }
                     },
                     {
                       "entity": "select.rice_cooker_status",
@@ -16090,7 +15965,6 @@
                       "graph_type": "state_strip",
                       "show_color_dot": false,
                       "hide_name": true,
-                      "state_size": "24",
                       "state_adaptive_color": true,
                       "show_trend_icon": false,
                       "state_map": [
@@ -16114,7 +15988,10 @@
                           "label": "Warming",
                           "color": "orange"
                         }
-                      ]
+                      ],
+                      "tap_action": {
+                        "action": "more-info"
+                      }
                     }
                   ]
                 }
@@ -16137,7 +16014,7 @@
                 },
                 {
                   "type": "tile",
-                  "entity": "select.rice_cooker_status",
+                  "entity": "sensor.pressure_cooker_status",
                   "name": " ",
                   "vertical": false,
                   "tap_action": {
@@ -16211,7 +16088,7 @@
                   "type": "custom:statistics-graph-chart-card",
                   "card_padding": 10,
                   "show_grid": false,
-                  "hours_to_show": 0.5,
+                  "hours_to_show": 2,
                   "points_per_hour": 60,
                   "tooltip_match_axis": false,
                   "tooltip_order": "default",
@@ -16228,11 +16105,13 @@
                       "state_adaptive_color": true,
                       "hide_name": true,
                       "show_trend_icon": false,
-                      "state_size": "24",
                       "graph_type": "step",
                       "show_fill": false,
                       "show_graph": false,
-                      "align_state": "right"
+                      "align_state": "right",
+                      "tap_action": {
+                        "action": "more-info"
+                      }
                     },
                     {
                       "entity": "sensor.pressure_cooker_status",
@@ -16242,7 +16121,6 @@
                       "graph_type": "state_strip",
                       "show_color_dot": false,
                       "hide_name": true,
-                      "state_size": "24",
                       "state_adaptive_color": true,
                       "show_trend_icon": false,
                       "state_map": [
@@ -16266,7 +16144,10 @@
                           "label": "Warming",
                           "color": "orange"
                         }
-                      ]
+                      ],
+                      "tap_action": {
+                        "action": "more-info"
+                      }
                     }
                   ]
                 }
@@ -16280,10 +16161,179 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading_style": "title",
+                  "heading": "Dishwasher",
+                  "icon": "mdi:dishwasher"
+                },
+                {
+                  "type": "tile",
+                  "entity": "select.dishwasher_status",
+                  "name": " ",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.dishwasher_door",
+                  "name": " ",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.dishwasher_latest_run_ended",
+                  "name": " ",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.dishwasher_latest_run_duration",
+                  "name": " ",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "markdown",
+                  "content": "<ha-alert alert-type=\"success\">Dishwasher cooled down.  Please open dishwasher.</ha-alert>",
+                  "text_only": true,
+                  "visibility": [
+                    {
+                      "condition": "state",
+                      "entity_id": "switch.dishwasher_load_clean",
+                      "state": [
+                        "on"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "visibility": [
+                {
+                  "entity": "switch.dishwasher",
+                  "state": "off"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading_style": "title",
+                  "heading": "Dishwasher",
+                  "icon": "mdi:dishwasher"
+                },
+                {
+                  "type": "tile",
+                  "entity": "sensor.dishwasher_latest_run_started",
+                  "name": " ",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "tile",
+                  "entity": "binary_sensor.dishwasher_door",
+                  "name": " ",
+                  "vertical": false,
+                  "features_position": "bottom"
+                },
+                {
+                  "type": "custom:statistics-graph-chart-card",
+                  "card_padding": 10,
+                  "show_grid": false,
+                  "hours_to_show": 2,
+                  "points_per_hour": 60,
+                  "tooltip_match_axis": false,
+                  "tooltip_order": "default",
+                  "height": "auto",
+                  "x_grid_style": "dashed",
+                  "y_grid_style": "dashed",
+                  "state_layout": "horizontal",
+                  "chart_mode": "state_timeline",
+                  "entities": [
+                    {
+                      "entity": "sensor.dishwasher_watts",
+                      "name_position": "below",
+                      "show_color_dot": false,
+                      "state_adaptive_color": true,
+                      "hide_name": true,
+                      "show_trend_icon": false,
+                      "show_fill": false,
+                      "graph_type": "step",
+                      "align_state": "right",
+                      "show_graph": false,
+                      "tap_action": {
+                        "action": "more-info"
+                      }
+                    },
+                    {
+                      "entity": "select.dishwasher_status",
+                      "statistic_id": null,
+                      "name": "Status",
+                      "color": "#378ADD",
+                      "show_color_dot": false,
+                      "hide_name": true,
+                      "state_adaptive_color": true,
+                      "state_map": [
+                        {
+                          "value": "Off",
+                          "label": "Off",
+                          "color": "var(--state-inactive-color)"
+                        },
+                        {
+                          "value": "Standby",
+                          "label": "Standby",
+                          "color": "lightblue"
+                        },
+                        {
+                          "value": "Washing",
+                          "label": "Washing",
+                          "color": "var(--state-binary-sensor-color)"
+                        },
+                        {
+                          "value": "Cooling",
+                          "label": "Cooling",
+                          "color": "lightgreen"
+                        }
+                      ],
+                      "tap_action": {
+                        "action": "more-info"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "markdown",
+                  "content": "<ha-alert alert-type=\"success\">Dishwasher cooled down.  Please open dishwasher.</ha-alert>",
+                  "text_only": true,
+                  "visibility": [
+                    {
+                      "condition": "state",
+                      "entity_id": "switch.dishwasher_load_clean",
+                      "state": [
+                        "on"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "visibility": [
+                {
+                  "entity": "switch.dishwasher",
+                  "state": "on"
+                }
+              ]
             }
           ],
           "path": "kitchen_appliances",
-          "max_columns": 3
+          "max_columns": 2
         },
         {
           "title": "Playroom",

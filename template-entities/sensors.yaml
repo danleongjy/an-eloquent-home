@@ -290,22 +290,6 @@
       device_class: timestamp
 
 - trigger:
-  - platform: state
-    entity_id: sensor.pressure_cooker_status
-    from: 
-      - Cooking
-      - Warming
-    to: 
-      - "Off"
-      - Standby
-      - unavailable
-    for: 1
-  sensor:
-    - name: Pressure Cooker Last Run Duration
-      unique_id: sensor.pressure_cooker_last_run_duration
-      state: "{{ states('sensor.pressure_cooker_last_run_ended') | as_datetime - states('sensor.pressure_cooker_last_run_started') | as_datetime }}"
-
-- trigger:
   - platform: numeric_state
     entity_id: sensor.valetudo_hestia_current_statistics_area
     below: 0.1
