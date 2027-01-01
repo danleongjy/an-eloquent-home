@@ -40,8 +40,8 @@ Domain | Quantity
 [`input_boolean`](https://www.home-assistant.io/components/input_boolean) | 11
 [`input_button`](https://www.home-assistant.io/components/input_button) | 1
 [`input_datetime`](https://www.home-assistant.io/components/input_datetime) | 20
-[`input_number`](https://www.home-assistant.io/components/input_number) | 23
-[`input_select`](https://www.home-assistant.io/components/input_select) | 10
+[`input_number`](https://www.home-assistant.io/components/input_number) | 22
+[`input_select`](https://www.home-assistant.io/components/input_select) | 9
 [`input_text`](https://www.home-assistant.io/components/input_text) | 20
 [`light`](https://www.home-assistant.io/components/light) | 78
 [`lock`](https://www.home-assistant.io/components/lock) | 1
@@ -52,8 +52,8 @@ Domain | Quantity
 [`radio_frequency`](https://www.home-assistant.io/components/radio_frequency) | 3
 [`remote`](https://www.home-assistant.io/components/remote) | 4
 [`script`](https://www.home-assistant.io/components/script) | 14
-[`select`](https://www.home-assistant.io/components/select) | 102
-[`sensor`](https://www.home-assistant.io/components/sensor) | 889
+[`select`](https://www.home-assistant.io/components/select) | 103
+[`sensor`](https://www.home-assistant.io/components/sensor) | 890
 [`stt`](https://www.home-assistant.io/components/stt) | 1
 [`sun`](https://www.home-assistant.io/components/sun) | 1
 [`switch`](https://www.home-assistant.io/components/switch) | 135

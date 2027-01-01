@@ -231,23 +231,6 @@
 
 - trigger:
   - platform: state
-    entity_id: sensor.lg_washer_status
-    from: "Spinning"
-    to:
-      - "Off"
-      - Ready
-    for: 1
-  - platform: state
-    entity_id: sensor.lg_washer_status
-    to: "End"
-    for: 1
-  sensor:
-    - name: Washer Last Wash Duration
-      unique_id: sensor.washer_last_wash_duration
-      state: "{{ states('sensor.washer_last_wash_completed') | as_datetime - states('sensor.washer_last_wash_started') | as_datetime }}"
-
-- trigger:
-  - platform: state
     entity_id: switch.stove_main_power
     from: 'on'
     to: 'off'
